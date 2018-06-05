@@ -1,0 +1,112 @@
+Step 1: Filter and retrieve data
+
+i) Enter Sinhue (server where MEG data is saved)
+ssh <user>@sinhue1.mit.edu
+
+ii) cd to folder where MEG data is saved
+cd /data/neuro-data/<protocol_name>/<iarpa_subject>/<date>/<subject>
+E.G. cd /data/neuro-data/iarpa_concept/iarpa_01/170216/004_FED_20170216_MEG
+
+iii) Run maxfilter
+/opt/neuromag/bin/util/maxfilter -f *current_file.fif* -st -trans *file1.fif* -movecomp
+
+*For longer MEG tasks there will probably be multiple fif files. E.G:
+MEG_004_concepts.fif
+MEG_004_concepts-1.fif
+MEG_004_concepts-2.fif
+
+*If only one fif file exists for a task, then current_file = file1
+
+Run maxfilter once per file:
+/opt/neuromag/bin/util/maxfilter -f MEG_011_concepts.fif -st -trans MEG_004_concepts.fif -movecomp
+/opt/neuromag/bin/util/maxfilter -f MEG_011_concepts-1.fif -st -trans MEG_004_concepts.fif -movecomp
+/opt/neuromag/bin/util/maxfilter -f MEG_011_concepts-2.fif -st -trans MEG_004_concepts.fif -movecomp
+
+Output will look like:
+MEG_004_concepts_tsss_mc.fif
+MEG_004_concepts-1_tsss_mc.fif
+MEG_004_concepts-2_tsss_mc.fif
+
+iv) Copy the tsss files into mindhive /Shared/MEG/<subject>/fif
+E.G. scp msieg@sinhue1.mit.edu:/data/neuro-data/iarpa_concept/iarpa_01/170216/
+MEG_004_concepts_tsss_mc.fif msieg@kerfuffle.mit.edu:~/../Shared/MEG/Subjects/004_FED_20170216_MEG/fif/MEG_004_concepts_tsss_mc.fif
+
+Step 2: Preprocessing
+
+i) Open brainstorm GUI and create a new expt protocol
+-cd /Shared/MEG/brainstorm/brainstorm3
+-open matlab
+-run brainstorm
+-file --> New protocol
+-Protocol name = expt name_<subject> (e.g. MDMath_FED_20170227_MEG)
+-Set anatomy path to /Shared/MEG/Subjects/<subject>/<protocol>/anat
+-Set data path to /Shared/MEG/Subjects/<subject>/<protocol>/data
+
+ii) cd to /Shared/MEG/Analysis and run preprocess_with_brainstorm
+
+Function parameters:
+-RawFilePath = path to fif files
+-fileNames = cell array of fif file names
+-epochTime = time before and after trigger onset to include in the amount of data per trigger.
+E.G.
+-RawFilePath = '~/../Shared/MEG/Subjects/004_FED_20170216_MEG/fif/'
+-fileNames = {'MEG_004_concepts_tsss_mc.fif' ; 'MEG_004_concepts-1_tsss_mc.fif' ; 'MEG_004_concepts-2_tsss_mc.fif'};
+-epochTime = [-0.5, 1] %from -500ms to 1000ms relative to trigger onset
+
+Step 3: Fix triggers
+
+Unfortunately the MEG likes to spit out extra triggers (about 7 in 10,000).
+cd /Shared/Analysis and run fix_trigs
+Function parameters:
+-Subject
+-Experiment
+
+Step 4: Create raster labels
+
+raster = structure with a list of condition labels (individual words, parts of speech, any sort of manipulation) and corresponding MEG data
+
+i) Make raster labels
+-The raster labels file used as input into convert_to_raster (step 5) must contain labels for all of the stimuli corresponding to trigger 1, followed by trigger 2, then trigger 3, etc. as they appeared chronologically throughout the experiment. So if a subject saw these three sentences in the following order (6 words/triggers each):
+
+Joanne went to the park yesterday.
+Aaron threw the ball to shore.
+Roses are actually not always red.
+
+Then raster_labels.words = {'Joanne' 'Aaron' 'Roses' 'went' 'threw' 'are' 'to' 'the' 'actually' ...... 'yesterday' 'shore' 'red'}
+
+To make the raster labels file:
+-Make sure the behavioral output files are in /Shared/MEG/Subject/<subject>/<expt>/<behavioral>
+cd /Shared/Analysis and run make_raster_labels_<expt_name>
+Function parameters:
+-Subject
+
+Output: raster_labels.mat in subject's expt dir
+
+*IMPORTANT: Check that the number of triggers (use count_trigs) = the length of raster_labels
+
+Step 5: Make rasters
+
+What are rasters?
+-One raster file is generated per MEG channel (306)
+-Each raster is a structure containing:
+i) raster_labels, which is a structure containing lists of different experimental conditions (sentences vs. nonwords, hard vs. easy, etc.).
+ii) raster_data, which contains time-course data (every 1ms) for each entry in raster_labels.
+
+cd /Shared/Analysis and run convert_to_raster
+Function parameters:
+-brainstorm_db = brainstorm database
+-protocol = name of brainstorm protocol for expt
+-raster_labels_file = name of raster labels file (raster_labels.mat)
+-raster_folder = output directory
+-time = duration of epochTime
+-*if epochTime = –500:1000ms, then time = 1501
+-triggers = array from 1 : number of triggers used
+E.G.
+-brainstorm_db = '~/../Shared/MEG/brainstorm/brainstorm_db';
+-protocol = '004_FED_20170216_MEG';
+-raster_labels_file = '~/../Shared/MEG/Subjects/004_FED_20170216_MEG/concepts180/raster_labels.mat';
+-raster_folder = '~/../Shared/MEG/Subjects/004_FED_20170216_MEG/concepts180/rasters';
+-time = 1501;
+-triggers = [1:9];
+
+This should output one raster file per MEG channel into the raster folder. Each raster file contains a structure with labels and corresponding data, so they're organized for the neural decoding toolbox or other analyses.
