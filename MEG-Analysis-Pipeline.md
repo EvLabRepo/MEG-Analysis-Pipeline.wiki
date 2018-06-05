@@ -4,7 +4,7 @@ i) From a terminal, enter Sinhue (server where MEG data is saved)
 - ssh <user>@sinhue1.mit.edu
 
 ii) cd to folder where MEG data gets saved, and make sure you see the relevant fif files. 
-- cd /data/neuro-data/<protocol_name>/<iarpa_subject>/<date>/<subject>  
+- cd /data/neuro-data/<protocol_name>/<iarpa_subject>/<<date>date>/<<subject>subject>
 E.G. cd /data/neuro-data/iarpa_concept/iarpa_01/170216/004_FED_20170216_MEG
 
 iii) Run maxfilter (standard filtering algorithm)  
