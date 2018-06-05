@@ -1,6 +1,6 @@
 **Step 1: Filter and retrieve data**
 
-i) Enter Sinhue (server where MEG data is saved)
+i) Enter Sinhue (server where MEG data is saved)  
 ssh <user>@sinhue1.mit.edu
 
 ii) cd to folder where MEG data is saved
