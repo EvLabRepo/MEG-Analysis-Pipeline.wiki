@@ -22,13 +22,13 @@ Run maxfilter once per file:
 - /opt/neuromag/bin/util/maxfilter -f MEG_004_concepts-1.fif -st -trans MEG_004_concepts.fif -movecomp  
 - /opt/neuromag/bin/util/maxfilter -f MEG_004_concepts-2.fif -st -trans MEG_004_concepts.fif -movecomp  
 
-Output will look like:
-MEG_004_concepts_tsss_mc.fif
-MEG_004_concepts-1_tsss_mc.fif
-MEG_004_concepts-2_tsss_mc.fif
+Output will look like:   
+MEG_004_concepts_tsss_mc.fif  
+MEG_004_concepts-1_tsss_mc.fif  
+MEG_004_concepts-2_tsss_mc.fif  
 
-iv) Copy the tsss files into mindhive /Shared/MEG/<subject>/fif
-E.G. scp msieg@sinhue1.mit.edu:/data/neuro-data/iarpa_concept/iarpa_01/170216/
+iv) Copy the tsss files into mindhive /Shared/MEG/<subject>/fif  
+- scp msieg@sinhue1.mit.edu:/data/neuro-data/iarpa_concept/iarpa_01/170216/
 MEG_004_concepts_tsss_mc.fif msieg@kerfuffle.mit.edu:~/../Shared/MEG/Subjects/004_FED_20170216_MEG/fif/MEG_004_concepts_tsss_mc.fif
 
 Step 2: Preprocessing
