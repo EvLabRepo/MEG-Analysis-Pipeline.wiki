@@ -17,10 +17,10 @@ MEG_004_concepts-2.fif
 
 *If only one fif file exists for a task, then current_file = file1
 
-Run maxfilter once per file:
-/opt/neuromag/bin/util/maxfilter -f MEG_004_concepts.fif -st -trans MEG_004_concepts.fif -movecomp  
-/opt/neuromag/bin/util/maxfilter -f MEG_004_concepts-1.fif -st -trans MEG_004_concepts.fif -movecomp  
-/opt/neuromag/bin/util/maxfilter -f MEG_004_concepts-2.fif -st -trans MEG_004_concepts.fif -movecomp  
+Run maxfilter once per file:   
+- /opt/neuromag/bin/util/maxfilter -f MEG_004_concepts.fif -st -trans MEG_004_concepts.fif -movecomp  
+- /opt/neuromag/bin/util/maxfilter -f MEG_004_concepts-1.fif -st -trans MEG_004_concepts.fif -movecomp  
+- /opt/neuromag/bin/util/maxfilter -f MEG_004_concepts-2.fif -st -trans MEG_004_concepts.fif -movecomp  
 
 Output will look like:
 MEG_004_concepts_tsss_mc.fif
