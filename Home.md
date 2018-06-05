@@ -1,1 +1,6 @@
-Welcome to the MEG-Analysis-Pipeline wiki!
+[**MEG Analysis Pipeline**](MEG-Analysis-Pipeline)   
+* [High-level script](https://github.com/EvLabRepo/fMRI-Analysis-Pipeline-PL2017/wiki/Preprocessing#high-level-script)  
+* [Run summary](https://github.com/EvLabRepo/fMRI-Analysis-Pipeline-PL2017/wiki/Preprocessing#run-summary)  
+* [Data config file](https://github.com/EvLabRepo/fMRI-Analysis-Pipeline-PL2017/wiki/Preprocessing#data-config-file)
+* [Preprocessing config file](https://github.com/EvLabRepo/fMRI-Analysis-Pipeline-PL2017/wiki/Preprocessing#preprocessing-config-file)
+* [evlab_run_preproc.m](https://github.com/EvLabRepo/fMRI-Analysis-Pipeline-PL2017/wiki/Preprocessing#evlab_run_preproc)
