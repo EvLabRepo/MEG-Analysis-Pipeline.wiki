@@ -39,8 +39,8 @@ i) Open brainstorm GUI and create a new experiment protocol
 -run brainstorm  
 -file --> New protocol  
 -Protocol name = expt name_<subject> (e.g. MDMath_FED_20170227_MEG)  
--Set anatomy path to /Shared/MEG/Subjects/<subject>/<protocol>/anat 
--Set data path to /Shared/MEG/Subjects/<subject>/<protocol>/data  
+-Set anatomy path to /Shared/MEG/Subjects/<<subject>subject>/<<protocol>protocol>/anat 
+-Set data path to /Shared/MEG/Subjects/<<subject>subject>/<<protocol>protocol>/data  
 
 ii) cd to /Shared/MEG/Analysis and run preprocess_with_brainstorm
 
