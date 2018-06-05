@@ -31,7 +31,7 @@ iv) Copy the tsss files into mindhive /Shared/MEG/<subject>/fif
 - scp msieg@sinhue1.mit.edu:/data/neuro-data/iarpa_concept/iarpa_01/170216/
 MEG_004_concepts_tsss_mc.fif msieg@kerfuffle.mit.edu:~/../Shared/MEG/Subjects/004_FED_20170216_MEG/fif/MEG_004_concepts_tsss_mc.fif
 
-**Step 2: Preprocessing**
+## Step 2: Preprocessing
 
 i) Open brainstorm GUI and create a new experiment protocol  
 -cd /Shared/MEG/brainstorm/brainstorm3  
@@ -53,7 +53,7 @@ E.G.
 - fileNames = {'MEG_004_concepts_tsss_mc.fif' ; 'MEG_004_concepts-1_tsss_mc.fif' ; 'MEG_004_concepts-2_tsss_mc.fif'};
 - epochTime = [-0.5, 1] %from -500ms to 1000ms relative to trigger onset
 
-**Step 3: Fix triggers**
+## Step 3: Fix triggers
 
 Unfortunately the MEG likes to spit out extra triggers (about 7 in 10,000).
 cd /Shared/Analysis and run fix_trigs
@@ -61,7 +61,7 @@ Function parameters:
 -Subject
 -Experiment
 
-**Step 4: Create raster labels**
+## Step 4: Create raster labels
 
 raster = structure with a list of condition labels (individual words, parts of speech, any sort of manipulation) and corresponding MEG data
 
@@ -84,7 +84,7 @@ Output: raster_labels.mat in subject's expt dir
 
 *IMPORTANT: Check that the number of triggers (use count_trigs) = the length of raster_labels
 
-**Step 5: Make rasters**
+## Step 5: Make rasters
 
 What are rasters?  
 -One raster file is generated per MEG channel (306)  
