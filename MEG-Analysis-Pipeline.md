@@ -1,26 +1,26 @@
 **Step 1: Filter and retrieve data**
 
-i) Enter Sinhue (server where MEG data is saved)  
-ssh <user>@sinhue1.mit.edu
+i) From a terminal, enter Sinhue (server where MEG data is saved)  
+- ssh <user>@sinhue1.mit.edu
 
-ii) cd to folder where MEG data is saved
-cd /data/neuro-data/<protocol_name>/<iarpa_subject>/<date>/<subject>
+ii) cd to folder where MEG data gets saved, and make sure you see the relevant fif files. 
+- cd /data/neuro-data/<protocol_name>/<iarpa_subject>/<date>/<subject>  
 E.G. cd /data/neuro-data/iarpa_concept/iarpa_01/170216/004_FED_20170216_MEG
 
-iii) Run maxfilter
-/opt/neuromag/bin/util/maxfilter -f *current_file.fif* -st -trans *file1.fif* -movecomp
+iii) Run maxfilter (standard filtering algorithm)  
+- /opt/neuromag/bin/util/maxfilter -f *current_file.fif* -st -trans *file1.fif* -movecomp
 
-*For longer MEG tasks there will probably be multiple fif files. E.G:
-MEG_004_concepts.fif
-MEG_004_concepts-1.fif
+*For longer MEG tasks there will probably be multiple fif files. E.G:   
+MEG_004_concepts.fif  
+MEG_004_concepts-1.fif  
 MEG_004_concepts-2.fif
 
 *If only one fif file exists for a task, then current_file = file1
 
 Run maxfilter once per file:
-/opt/neuromag/bin/util/maxfilter -f MEG_011_concepts.fif -st -trans MEG_004_concepts.fif -movecomp
-/opt/neuromag/bin/util/maxfilter -f MEG_011_concepts-1.fif -st -trans MEG_004_concepts.fif -movecomp
-/opt/neuromag/bin/util/maxfilter -f MEG_011_concepts-2.fif -st -trans MEG_004_concepts.fif -movecomp
+/opt/neuromag/bin/util/maxfilter -f MEG_004_concepts.fif -st -trans MEG_004_concepts.fif -movecomp  
+/opt/neuromag/bin/util/maxfilter -f MEG_004_concepts-1.fif -st -trans MEG_004_concepts.fif -movecomp  
+/opt/neuromag/bin/util/maxfilter -f MEG_004_concepts-2.fif -st -trans MEG_004_concepts.fif -movecomp  
 
 Output will look like:
 MEG_004_concepts_tsss_mc.fif
