@@ -31,16 +31,16 @@ iv) Copy the tsss files into mindhive /Shared/MEG/<subject>/fif
 - scp msieg@sinhue1.mit.edu:/data/neuro-data/iarpa_concept/iarpa_01/170216/
 MEG_004_concepts_tsss_mc.fif msieg@kerfuffle.mit.edu:~/../Shared/MEG/Subjects/004_FED_20170216_MEG/fif/MEG_004_concepts_tsss_mc.fif
 
-Step 2: Preprocessing
+**Step 2: Preprocessing**
 
-i) Open brainstorm GUI and create a new expt protocol
--cd /Shared/MEG/brainstorm/brainstorm3
--open matlab
--run brainstorm
--file --> New protocol
--Protocol name = expt name_<subject> (e.g. MDMath_FED_20170227_MEG)
--Set anatomy path to /Shared/MEG/Subjects/<subject>/<protocol>/anat
--Set data path to /Shared/MEG/Subjects/<subject>/<protocol>/data
+i) Open brainstorm GUI and create a new experiment protocol  
+-cd /Shared/MEG/brainstorm/brainstorm3  
+-open matlab  
+-run brainstorm  
+-file --> New protocol  
+-Protocol name = expt name_<subject> (e.g. MDMath_FED_20170227_MEG)  
+-Set anatomy path to /Shared/MEG/Subjects/<subject>/<protocol>/anat 
+-Set data path to /Shared/MEG/Subjects/<subject>/<protocol>/data  
 
 ii) cd to /Shared/MEG/Analysis and run preprocess_with_brainstorm
 
