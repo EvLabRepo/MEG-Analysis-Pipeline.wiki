@@ -42,7 +42,7 @@ i) Open brainstorm GUI and create a new experiment protocol
 -Set anatomy path to /Shared/MEG/Subjects/<<subject>subject>/<<protocol>protocol>/anat 
 -Set data path to /Shared/MEG/Subjects/<<subject>subject>/<<protocol>protocol>/data  
 
-ii) cd to /Shared/MEG/Analysis and run preprocess_with_brainstorm
+ii) In the same matlab session, cd to /Shared/MEG/Analysis and run preprocess_with_brainstorm
 
 Function parameters:
 - RawFilePath = path to fif files
