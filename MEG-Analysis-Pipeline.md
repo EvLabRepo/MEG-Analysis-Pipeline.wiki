@@ -45,10 +45,13 @@ i) Open brainstorm GUI and create a new experiment protocol
 ii) In the same matlab session, cd to /Shared/MEG/Analysis and run preprocess_with_brainstorm
 
 Function parameters:
+- expt = experiment name
 - RawFilePath = path to fif files
 - fileNames = cell array of fif file names
 - epochTime = time before and after trigger onset to include in the amount of data per trigger.   
+
 E.G.
+- expt = 'concepts'
 - RawFilePath = '~/../Shared/MEG/Subjects/004_FED_20170216_MEG/fif/'
 - fileNames = {'MEG_004_concepts_tsss_mc.fif' ; 'MEG_004_concepts-1_tsss_mc.fif' ; 'MEG_004_concepts-2_tsss_mc.fif'};
 - epochTime = [-0.5, 1] %from -500ms to 1000ms relative to trigger onset
