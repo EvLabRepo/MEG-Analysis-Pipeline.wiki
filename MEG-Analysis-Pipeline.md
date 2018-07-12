@@ -78,7 +78,7 @@ Roses are actually not always red.
 Then raster_labels.words = {'Joanne' 'Aaron' 'Roses' 'went' 'threw' 'are' 'to' 'the' 'actually' ...... 'yesterday' 'shore' 'red'}
 
 To make the raster labels file:
-- Make sure the behavioral output files are in /Shared/MEG/Subject/<<subject>subject>/<<expt>expt>/<<behavioral>behavioral>  
+- Make sure the behavioral output files are in /Shared/MEG/Behavioral/Output_<<expt>expt>/<<subject>subject>/
 - cd /Shared/Analysis and run make_raster_labels_<expt_name> . 
 Function parameters:
 -Subject
