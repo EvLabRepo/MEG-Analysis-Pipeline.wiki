@@ -102,7 +102,8 @@ Function parameters:
 - raster_labels_file = name of raster labels file (raster_labels.mat)
 - raster_folder = output directory
 - time = duration of epochTime (if epochTime = –500:1000ms, then time = 1501)
-- triggers = array from 1 : number of triggers used.  
+- triggers = array from 1 : number of triggers used.
+ 
 E.G.
 - brainstorm_db = '~/../Shared/MEG/brainstorm/brainstorm_db';
 - protocol = '004_FED_20170216_MEG';
