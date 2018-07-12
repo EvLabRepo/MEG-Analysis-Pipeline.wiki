@@ -79,7 +79,7 @@ Then raster_labels.words = {'Joanne' 'Aaron' 'Roses' 'went' 'threw' 'are' 'to' '
 
 To make the raster labels file:
 - Make sure the behavioral output files are in /Shared/MEG/Behavioral/Output_<<expt>expt>/<<subject>subject>/
-- cd /Shared/Analysis and run make_raster_labels_<expt_name> . 
+- cd /Shared/MEG/Analysis and run make_raster_labels_<expt_name> . 
 Function parameters:
 -Subject
 
