@@ -95,7 +95,7 @@ What are rasters?
 i) raster_labels, which is a structure containing lists of different experimental conditions (sentences vs. nonwords, hard vs. easy, etc.).  
 ii) raster_data, which contains time-course data (every 1ms) for each entry in raster_labels.
 
-cd /Shared/Analysis and run convert_to_raster  
+cd /Shared/MEG/Analysis and run convert_to_raster  
 Function parameters:
 - brainstorm_db = brainstorm database
 - protocol = name of brainstorm protocol for expt
