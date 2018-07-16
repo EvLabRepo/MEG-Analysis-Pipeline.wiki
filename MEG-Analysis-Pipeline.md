@@ -45,11 +45,14 @@ i) Open brainstorm GUI and create a new experiment protocol
 
 ii) In the same matlab session, cd to /Shared/MEG/Analysis and run preprocess_with_brainstorm
 
+don't forget to check out the high and low pass band filters
+
 Function parameters:
 - expt = experiment name
 - RawFilePath = path to fif files
 - fileNames = cell array of fif file names
-- epochTime = time before and after trigger onset to include in the amount of data per trigger.   
+- epochTime = time before and after trigger onset to include in the amount of data per trigger. 
+
 
 E.G.
 - expt = 'concepts'
