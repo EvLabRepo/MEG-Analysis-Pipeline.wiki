@@ -59,7 +59,7 @@ E.G.
 ## Step 3: Fix triggers
 
 Unfortunately the MEG likes to spit out extra triggers (about 7 in 10,000).
-cd /Shared/MEG/Analysis and run fix_trigs  
+cd /Shared/MEG/Analysis and run fix_trigs_<<expt_name>expt_name>
 Function parameters:   
 -Subject 
 -Experiment
