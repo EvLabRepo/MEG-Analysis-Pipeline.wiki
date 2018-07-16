@@ -116,4 +116,10 @@ E.G.
 
 This should output one raster file per MEG channel into the raster folder. Each raster file contains a structure with labels and corresponding data, so they're organized for the neural decoding toolbox or other analyses.
 
-Save.
+Now have fun!
+Sanity check: plot the data
+--there should be oscillations that correspond the presentation rate
+
+Do decoding.
+Do analysis.
+Look for reliable mean differences of S vs. N in channels
