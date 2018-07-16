@@ -60,8 +60,11 @@ E.G.
 
 Unfortunately the MEG likes to spit out extra triggers (about 7 in 10,000).
 cd /Shared/MEG/Analysis and run fix_trigs_<expt_name>
+
 Function parameters:   
+
 -Subject 
+
 -Experiment
 
 ## Step 4: Create raster labels
