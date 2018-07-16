@@ -115,15 +115,3 @@ E.G.
 - triggers = [1:9];
 
 This should output one raster file per MEG channel into the raster folder. Each raster file contains a structure with labels and corresponding data, so they're organized for the neural decoding toolbox or other analyses.
-
-Now have fun!
-Sanity check: plot the data
---there should be oscillations that correspond the presentation rate
-
-Do decoding.
-Do analysis.
-Look for reliable mean differences of S vs. N in channels
-
-MEG_channels308.jpg has a map of channels
-
-30-60 are language(ish)
