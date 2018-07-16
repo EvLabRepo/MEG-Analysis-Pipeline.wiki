@@ -125,4 +125,5 @@ Do analysis.
 Look for reliable mean differences of S vs. N in channels
 
 MEG_channels308.jpg has a map of channels
+
 30-60 are language(ish)
