@@ -39,19 +39,19 @@ i) Open brainstorm GUI and create a new experiment protocol
 -open matlab  
 -run brainstorm  
 -file --> New protocol  
--Protocol name = expt name_<subject> (e.g. MDMath_FED_20170227_MEG)  
--Set anatomy path to /mindhive/evlab/u/Shared/MEG/Subjects/<<subject>subject>/<protocol_name>/anat 
--Set data path to /mindhive/evlab/u/Shared/MEG/Subjects/<<subject>subject>/<protocol_name>/data  
+-Protocol name = expt name_<subject> (e.g. MDMath)  
+-Set anatomy path to /mindhive/evlab/u/Shared/MEG/Analysis/<protocol_name>/anat 
+-Set data path to /mindhive/evlab/u/Shared/MEG/Analysis/<protocol_name>/data  
 
-ii) In the same matlab session, cd to /Shared/MEG/Analysis and run preprocess_with_brainstorm
-
-don't forget to check out the high and low pass band filters
+ii) In the same matlab session, cd to /Shared/MEG/Analysis and run preprocess_with_brainstorm_newpipeline05062019.m 
 
 Function parameters:
 - expt = experiment name
 - RawFilePath = path to fif files
 - fileNames = cell array of fif file names
 - epochTime = time before and after trigger onset to include in the amount of data per trigger. 
+- notchwin = notch filter depending on data origin (48:52 EU 58:62 US) signal coming from wires
+- delay_sec = if needed, you can add a number of ms to correct for project offset, can be 0, unit is seconds so [0.026]
 
 
 E.G.
