@@ -40,7 +40,7 @@ i) Open brainstorm GUI and create a new experiment protocol
 -run brainstorm  
 -file --> New protocol  
 -Protocol name = expt name_<subject> (e.g. MDMath)  
--Set anatomy path to /mindhive/evlab/u/Shared/MEG/Analysis/<protocol_name>/anat 
+-Set anatomy path to /mindhive/evlab/u/Shared/MEG/Analysis/<protocol_name>/anat  
 -Set data path to /mindhive/evlab/u/Shared/MEG/Analysis/<protocol_name>/data  
 
 ii) In the same matlab session, cd to /Shared/MEG/Analysis and run preprocess_with_brainstorm_newpipeline05062019.m 
