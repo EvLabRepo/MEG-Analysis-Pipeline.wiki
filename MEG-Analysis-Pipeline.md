@@ -128,5 +128,7 @@ This should output one raster file per MEG channel into the raster folder. Each 
 
 ## Attaching event raster labels to trigger times and creating preliminary multivariate datafiles (langloc)
 - The following assume you have database/protocol loaded: /mindhive/evlab/u/Shared/MEG/brainstorm/brainstorm_db/
-- In matlab addpath('/mindhive/evlab/u/Shared/MEG/Analysis')
-- make_preunivariate_data_structs(<subjectID>, expt)
+- In matlab >> addpath('/mindhive/evlab/u/Shared/MEG/Analysis')
+- In matlab >> make_preunivariate_data_structs(<subjectID>, expt)
+- In matab >> preprocess_with_brainstorm_importandunivar_13052019(<subjectID, expt)
+- At the end you should now see difference file A-B where A is one contrast and B is the other contrast. 
