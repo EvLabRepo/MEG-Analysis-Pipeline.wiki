@@ -126,9 +126,14 @@ This should output one raster file per MEG channel into the raster folder. Each 
 - For both MAG and GRAD, control-all compenents and display topography and signals.
 - Remove blinks, heartbeat, and obvious artifacts.
 
-## Attaching event raster labels to trigger times and creating preliminary multivariate datafiles (langloc)
+## Step 7: Attaching event raster labels to trigger times and creating preliminary multivariate datafiles (langloc)
 - The following assume you have database/protocol loaded: /mindhive/evlab/u/Shared/MEG/brainstorm/brainstorm_db/
 - In matlab >> addpath('/mindhive/evlab/u/Shared/MEG/Analysis')
 - In matlab >> make_preunivariate_data_structs(<subjectID>, expt)
 - In matab >> preprocess_with_brainstorm_importandunivar_13052019(<subjectID, expt)
 - At the end you should now see difference file A-B where A is one contrast and B is the other contrast. 
+
+## Step 8: Plotting Group and Indiv Masks using Rose's scripts
+- The following assumes you are using Matlab >= 2017
+- Exit brainstorm
+- In matlab >> Sensor_groupvsindivmask_23052019(subjlist) where sublist is a cellarray of SubjIDs
