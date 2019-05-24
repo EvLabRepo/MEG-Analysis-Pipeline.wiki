@@ -125,3 +125,8 @@ This should output one raster file per MEG channel into the raster folder. Each 
 - Select Artifacts -> Select Active Projectors
 - For both MAG and GRAD, control-all compenents and display topography and signals.
 - Remove blinks, heartbeat, and obvious artifacts.
+
+## Attaching event raster labels to trigger times and creating preliminary multivariate datafiles (langloc)
+- The following assume you have database/protocol loaded: /mindhive/evlab/u/Shared/MEG/brainstorm/brainstorm_db/
+- In matlab addpath('/mindhive/evlab/u/Shared/MEG/Analysis')
+- make_preunivariate_data_structs(<subjectID>, expt)
