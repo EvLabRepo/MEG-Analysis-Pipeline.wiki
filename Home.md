@@ -5,12 +5,12 @@
 * [Step 4: Create raster labels](https://github.com/EvLabRepo/MEG-Analysis-Pipeline/wiki/MEG-Analysis-Pipeline#step-4-create-raster-labels)
 * [Step 5: Make rasters](https://github.com/EvLabRepo/MEG-Analysis-Pipeline/wiki/MEG-Analysis-Pipeline#step-5-make-rasters)
 
-* [Step 6: Removing artifacts detected by Rose's ICA scripts]
+* [Step 6: Removing artifacts detected by Rose's ICA scripts](https://github.com/EvLabRepo/MEG-Analysis-Pipeline/wiki/MEG-Analysis-Pipeline#step-6-removing-artifacts-detected-by-roses-ica-scripts)
 
-* [Step 7: Attaching event raster labels to trigger times and creating preliminary multivariate datafiles (langloc)]
-
-
-* [Step 8: Plotting Group and Indiv Masks using Rose's scripts]
+* [Step 7: Attaching event raster labels to trigger times and creating preliminary multivariate datafiles (langloc)](https://github.com/EvLabRepo/MEG-Analysis-Pipeline/wiki/MEG-Analysis-Pipeline#step-7-attaching-event-raster-labels-to-trigger-times-and-creating-preliminary-multivariate-datafiles-langloc)
 
 
-* [Step 9: Source localization]
+* [Step 8: Plotting Group and Indiv Masks using Rose's scripts](https://github.com/EvLabRepo/MEG-Analysis-Pipeline/wiki/MEG-Analysis-Pipeline#step-8-plotting-group-and-indiv-masks-using-roses-scripts)
+
+
+* [Step 9: Source localization](https://github.com/EvLabRepo/MEG-Analysis-Pipeline/wiki/MEG-Analysis-Pipeline#step-9-source-localization)
