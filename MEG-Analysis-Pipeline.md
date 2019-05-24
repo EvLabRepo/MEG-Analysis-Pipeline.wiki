@@ -139,3 +139,12 @@ Important brainstorm caveats here. If you ever stopped or re-ran preprocess_with
 - The following assumes you are using Matlab >= 2017
 - Exit brainstorm
 - In matlab >> Sensor_groupvsindivmask_23052019(subjlist) where sublist is a cellarray of SubjIDs
+
+## Step 9: Source localization 
+The following assumes you ran free surfer recon-all on .nii files (see Everything_Else repo)
+- Open new brainstorm in matlab >> /mindhive/evlab/u/Shared/MEG/brainstorm3_2019 
+- Select brainstorm MRI panel.
+- Right click, import anatomy folder
+- Import root folder that free surfer recon-all creates.
+- Line up fiducials (https://neuroimage.usc.edu/brainstorm/Tutorials/ImportAnatomy)
+- Run in matlab >> Source_main_contrast_23052019 
