@@ -147,5 +147,5 @@ The following assumes you ran free surfer recon-all on .nii files (see Everythin
 - Right click, import anatomy folder
 - Import root folder that free surfer recon-all creates.
 - Line up fiducials (https://neuroimage.usc.edu/brainstorm/Tutorials/ImportAnatomy)
-- Run in matlab >> Source_main_contrast_23052019 
+- Run in matlab >> /mindhive/evlab/u/Shared/MEG/Analysis/Source_main_contrast_23052019 
 - Find the source model in MEG tab -> SubjID -> contrast -> Avg: Contrast -> dSPM: MEG ALL
