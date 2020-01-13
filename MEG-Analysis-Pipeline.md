@@ -1,3 +1,4 @@
+# Preprocessing
 ## Step 1: Filter and retrieve data
 
 i) From a terminal, enter Sinhue (server where MEG data is saved)  
@@ -68,6 +69,7 @@ cd /Shared/MEG/Analysis and run fix_trigs_<expt_name>
 Function parameters: 
 -Subject 
 -Experiment 
+
 
 ## Step 4: Create raster labels
 
