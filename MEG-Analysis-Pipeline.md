@@ -1,5 +1,5 @@
 # Preprocessing
-## Step 1: Retrieve data and maxfilter
+## Step 1: Maxfilter raw data, then transfer to evlab server
 
 i) From a terminal, enter Sinhue (server where MEG data is saved). To get access to this server, email Dimitrios Pantazis pantazis@mit.edu. 
 - ssh user_name@sinhue1.mit.edu
