@@ -1,8 +1,9 @@
 # Preprocessing
 ## Step 1: Retrieve data and standard maxfilter
 
-i) From a terminal, enter Sinhue (server where MEG data is saved)  
+i) From a terminal, enter Sinhue (server where MEG data is saved). To get access to this server, email Dimitrios Pantazis pantazis@mit.edu. 
 - ssh user_name@sinhue1.mit.edu
+
 
 ii) cd to folder where MEG data gets saved, and make sure you see the relevant fif files. 
 - cd /data/neuro-data/<protocol_name>/<iarpa_subject>/<<date>date>/<<subject>subject>
