@@ -1,5 +1,5 @@
 # Preprocessing
-## Step 1: Filter and retrieve data
+## Step 1: Retrieve data and standard maxfilter
 
 i) From a terminal, enter Sinhue (server where MEG data is saved)  
 - ssh <user>@sinhue1.mit.edu
@@ -33,7 +33,7 @@ iv) First create a folder in mindhive in which you want to copy the tsss files, 
 - scp msieg@sinhue1.mit.edu:/data/neuro-data/iarpa_concept/iarpa_01/170216/
 MEG_004_concepts_tsss_mc.fif msieg@kerfuffle.mit.edu:~/../Shared/MEG/Subjects/004_FED_20170216_MEG/fif/MEG_004_concepts_tsss_mc.fif
 
-## Step 2: Filter and process raw data
+## Step 2: Preprocess raw data
 
 i) Open brainstorm GUI and create a new experiment protocol  
 -cd /Shared/MEG/brainstorm/brainstorm3  
