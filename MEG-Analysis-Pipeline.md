@@ -34,7 +34,7 @@ iv_a) First create a folder in mindhive in which you want to copy the tsss files
 - scp msieg@sinhue1.mit.edu:/data/neuro-data/iarpa_concept/iarpa_01/170216/
 MEG_004_concepts_tsss_mc.fif msieg@kerfuffle.mit.edu:~/../Shared/MEG/Subjects/004_FED_20170216_MEG/fif/MEG_004_concepts_tsss_mc.fif
 
-Alternatively for mindhive:
+Alternatively for openmind:
 First create a folder in openmind in which you want to copy the tsss files, and then copy the tsss files into that folder in mindhive om/groups/evlab/Shared/MEG/<subject>/fif  
 - TODO finishe when openmind is finished copying over files
 
@@ -50,7 +50,7 @@ i) Open brainstorm GUI and create a new experiment protocol
 -Set anatomy path to /mindhive/evlab/u/Shared/MEG/brainstorm/brainstorm_db/protocol_name/anat  
 -Set data path to /mindhive/evlab/u/Shared/MEG/brainstorm/brainstorm_db/protocol_name/data
 
-Old paths(new paths were set via recommendation from Dimitrios that files should exist in brainstorm_db):  
+NOTE the paths above were set via recommendation from Dimitrios and brainstorm documentation that brainstorm files should exist under the brainstorm_db directory). In contrast, older experiments before 2020 were set to the Analysis path below. This can create pointer issues for brainstorm.:  
 -Set anatomy path to /mindhive/evlab/u/Shared/MEG/Analysis/<protocol_name>/anat  
 -Set data path to /mindhive/evlab/u/Shared/MEG/Analysis/<protocol_name>/data  
 
