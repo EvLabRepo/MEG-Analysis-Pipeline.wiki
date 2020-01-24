@@ -36,9 +36,11 @@ MEG_004_concepts_tsss_mc.fif msieg@kerfuffle.mit.edu:~/../Shared/MEG/Subjects/00
 
 Alternatively for openmind:
 First create a folder in openmind in which you want to copy the tsss files, and then copy the tsss files into that folder in mindhive om/groups/evlab/Shared/MEG/<subject>/fif  
-- TODO finishe when openmind is finished copying over files
+- TODO when openmind is finished copying over files, write an openmind version of pipeline
 
 ## Step 2: Preprocess raw data
+
+Our pipeline uses brainstorm, for more documentation on the scripts see brainstorm's github https://github.com/brainstorm-tools/brainstorm3/tree/master/toolbox/process/functions
 
 i) Open brainstorm GUI and create a new experiment protocol  
 -cd /Shared/MEG/brainstorm/brainstorm3  
