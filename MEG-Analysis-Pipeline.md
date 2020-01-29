@@ -42,6 +42,11 @@ First create a folder in openmind in which you want to copy the tsss files, and 
 
 Our pipeline uses brainstorm, for more documentation on the scripts see brainstorm's github https://github.com/brainstorm-tools/brainstorm3/tree/master/toolbox/process/functions
 
+
+Also available are brainstorm tutorials for high level explanations:
+
+https://neuroimage.usc.edu/brainstorm/Tutorials/Scripting
+
 i) Open brainstorm GUI and create a new experiment protocol  
 -cd /Shared/MEG/brainstorm/brainstorm3  
 -open matlab  
