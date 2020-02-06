@@ -62,6 +62,8 @@ i) Open brainstorm GUI and create a new experiment protocol
 ### NOTE:
 
 The paths above were set via recommendation from Dimitrios and brainstorm documentation (brainstorm files should exist under the brainstorm_db directory). Do not delete or rename files/directories in the terminal, only edit files using the brainstorm GUI, otherwise this will confuse brainstorm.
+[[https://github.com/EvLabRepo/MEG-Analysis-Pipeline/blob/master/images/Screen%20Shot%202020-02-06%20at%203.32.45%20PM.png|alt=octocat]]
+
 
 ### Preprocess
 ii) In the same matlab session, cd to /Shared/MEG/Analysis and run preprocess_with_brainstorm_newpipeline05062019.m 
