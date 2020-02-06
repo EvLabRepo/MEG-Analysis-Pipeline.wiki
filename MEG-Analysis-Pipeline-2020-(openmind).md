@@ -50,7 +50,7 @@ https://neuroimage.usc.edu/brainstorm/Tutorials/Scripting
 ### Create a protocol
 i) Open brainstorm GUI and create a new experiment protocol  
 -cd /Shared/MEG/brainstorm/brainstorm3  
--open matlab through an interactive [session](https://github.mit.edu/MGHPCC/OpenMind/wiki/How-to-get-an-interactive-session%3F) 
+-open matlab through an interactive [session](https://github.mit.edu/MGHPCC/OpenMind/wiki/How-to-get-an-interactive-session%3F). You must use matlab2015, for the preprocessing scripts, otherwise the script fails to load files.
 
 -run brainstorm  
 -file --> New protocol  
