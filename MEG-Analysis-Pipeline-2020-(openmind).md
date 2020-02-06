@@ -55,8 +55,8 @@ i) Open brainstorm GUI and create a new experiment protocol
 -file --> New protocol  
 -Protocol name = expt name_<subject> (e.g. MDMath)  
 
--Set anatomy path to /mindhive/evlab/u/Shared/MEG/brainstorm/brainstorm_db/protocol_name/anat  
--Set data path to /mindhive/evlab/u/Shared/MEG/brainstorm/brainstorm_db/protocol_name/data
+-Set anatomy path to /mindhive/evlab/u/Shared/MEG/brainstorm_db/protocol_name/anat  
+-Set data path to /mindhive/evlab/u/Shared/MEG/brainstorm_db/protocol_name/data
 
 
 ### NOTE:
