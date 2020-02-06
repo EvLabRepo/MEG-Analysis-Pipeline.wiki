@@ -1,5 +1,5 @@
 # Preprocessing
-## Step 1: Maxfilter raw data, then transfer to evlab server
+## Step 1: Maxfilter raw data on Sinhue, then transfer to Openmind/evnode
 
 i) From a terminal, enter Sinhue (server where MEG data is saved). To get access to this server, email Dimitrios Pantazis pantazis@mit.edu. 
 - ssh user_name@sinhue1.mit.edu
@@ -30,13 +30,10 @@ MEG_004_concepts_tsss_mc.fif
 MEG_004_concepts-1_tsss_mc.fif  
 MEG_004_concepts-2_tsss_mc.fif  
 
-iv_a) First create a folder in mindhive in which you want to copy the tsss files, and then copy the tsss files into that folder in mindhive /Shared/MEG/<subject>/fif  
-- scp msieg@sinhue1.mit.edu:/data/neuro-data/iarpa_concept/iarpa_01/170216/
-MEG_004_concepts_tsss_mc.fif msieg@kerfuffle.mit.edu:~/../Shared/MEG/Subjects/004_FED_20170216_MEG/fif/MEG_004_concepts_tsss_mc.fif
+iv_a) First create a folder in mindhive in which you want to copy the tsss files, and then copy the tsss files into that folder in openmind /Shared/MEG/<subject>/fif  
+- scp apongos@sinhue1.mit.edu:/data/neuro-data/iarpa_concept/iarpa_01/170216/
+MEG_004_concepts_tsss_mc.fif apongos@evnode.mit.edu:/mindhive/evlab/u/Shared/MEG/Subjects/004_FED_20170216_MEG/fif/MEG_004_concepts_tsss_mc.fif
 
-Alternatively for openmind:
-First create a folder in openmind in which you want to copy the tsss files, and then copy the tsss files into that folder in mindhive om/groups/evlab/Shared/MEG/<subject>/fif  
-- TODO when openmind is finished copying over files, write an openmind version of pipeline
 
 ## Step 2: Preprocess raw data
 
