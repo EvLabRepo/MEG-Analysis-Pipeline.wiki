@@ -1,0 +1,176 @@
+# Preprocessing
+## Step 1: Maxfilter raw data, then transfer to evlab server
+
+i) From a terminal, enter Sinhue (server where MEG data is saved). To get access to this server, email Dimitrios Pantazis pantazis@mit.edu. 
+- ssh user_name@sinhue1.mit.edu
+
+
+ii) cd to folder where MEG data gets saved, and make sure you see the relevant fif files. 
+- cd /data/neuro-data/<protocol_name>/<iarpa_subject>/<<date>date>/<<subject>subject>
+
+E.G. cd /data/neuro-data/iarpa_concept/iarpa_01/170216/004_FED_20170216_MEG
+
+iii) Run maxfilter (standard filtering algorithm)  
+- /opt/neuromag/bin/util/maxfilter -f *current_file.fif* -st -trans *file1.fif* -movecomp
+
+*For longer MEG tasks there will probably be multiple fif files. E.G:   
+MEG_004_concepts.fif  
+MEG_004_concepts-1.fif  
+MEG_004_concepts-2.fif
+
+*If only one fif file exists for a task, then current_file = file1
+
+Run maxfilter once per file:   
+- /opt/neuromag/bin/util/maxfilter -f MEG_004_concepts.fif -st -trans MEG_004_concepts.fif -movecomp  
+- /opt/neuromag/bin/util/maxfilter -f MEG_004_concepts-1.fif -st -trans MEG_004_concepts.fif -movecomp  
+- /opt/neuromag/bin/util/maxfilter -f MEG_004_concepts-2.fif -st -trans MEG_004_concepts.fif -movecomp  
+
+Output will look like:   
+MEG_004_concepts_tsss_mc.fif  
+MEG_004_concepts-1_tsss_mc.fif  
+MEG_004_concepts-2_tsss_mc.fif  
+
+iv_a) First create a folder in mindhive in which you want to copy the tsss files, and then copy the tsss files into that folder in mindhive /Shared/MEG/<subject>/fif  
+- scp msieg@sinhue1.mit.edu:/data/neuro-data/iarpa_concept/iarpa_01/170216/
+MEG_004_concepts_tsss_mc.fif msieg@kerfuffle.mit.edu:~/../Shared/MEG/Subjects/004_FED_20170216_MEG/fif/MEG_004_concepts_tsss_mc.fif
+
+Alternatively for openmind:
+First create a folder in openmind in which you want to copy the tsss files, and then copy the tsss files into that folder in mindhive om/groups/evlab/Shared/MEG/<subject>/fif  
+- TODO when openmind is finished copying over files, write an openmind version of pipeline
+
+## Step 2: Preprocess raw data
+
+Our pipeline uses brainstorm, for more documentation on the scripts see brainstorm's github https://github.com/brainstorm-tools/brainstorm3/tree/master/toolbox/process/functions
+
+
+Also available are brainstorm tutorials for high level explanations:
+
+https://neuroimage.usc.edu/brainstorm/Tutorials/Scripting
+
+i) Open brainstorm GUI and create a new experiment protocol  
+-cd /Shared/MEG/brainstorm/brainstorm3  
+-open matlab  
+-run brainstorm  
+-file --> New protocol  
+-Protocol name = expt name_<subject> (e.g. MDMath)  
+
+-Set anatomy path to /mindhive/evlab/u/Shared/MEG/brainstorm/brainstorm_db/protocol_name/anat  
+-Set data path to /mindhive/evlab/u/Shared/MEG/brainstorm/brainstorm_db/protocol_name/data
+
+NOTE the paths above were set via recommendation from Dimitrios and brainstorm documentation that brainstorm files should exist under the brainstorm_db directory). In contrast, older experiments before 2020 were set to the Analysis path below. This can create pointer issues for brainstorm.:  
+-Set anatomy path to /mindhive/evlab/u/Shared/MEG/Analysis/<protocol_name>/anat  
+-Set data path to /mindhive/evlab/u/Shared/MEG/Analysis/<protocol_name>/data  
+
+ii) In the same matlab session, cd to /Shared/MEG/Analysis and run preprocess_with_brainstorm_newpipeline05062019.m 
+
+Function parameters:
+- expt = experiment name
+- RawFilePath = path to fif files
+- fileNames = cell array of fif file names
+- epochTime = time before and after trigger onset to include in the amount of data per trigger. 
+- notchwin = notch filter depending on data origin (48:52 EU 58:62 US) signal coming from wires
+- delay_sec = if needed, you can add a number of ms to correct for project offset, can be 0, unit is seconds so [0.026]
+
+
+E.G.
+- expt = 'concepts'
+- RawFilePath = '~/../Shared/MEG/Subjects/004_FED_20170216_MEG/fif/'
+- fileNames = {'MEG_004_concepts_tsss_mc.fif' ; 'MEG_004_concepts-1_tsss_mc.fif' ; 'MEG_004_concepts-2_tsss_mc.fif'};
+- epochTime = [-0.5, 1] %from -500ms to 1000ms relative to trigger onset
+
+## Step 3: Fix triggers
+
+Unfortunately the MEG likes to spit out extra triggers (about 7 in 10,000).
+cd /Shared/MEG/Analysis and run fix_trigs_<expt_name>
+
+Function parameters: 
+-Subject 
+-Experiment 
+
+
+## Step 4: Create raster labels
+
+raster = structure with a list of condition labels (individual words, parts of speech, any sort of manipulation) and corresponding MEG data
+
+i) Make raster labels 
+- The raster labels file used as input into convert_to_raster (step 5) must contain labels for all of the stimuli corresponding to trigger 1, followed by trigger 2, then trigger 3, etc. as they appeared chronologically throughout the experiment. So if a subject saw these three sentences in the following order (6 words/triggers each):
+
+Joanne went to the park yesterday.  
+Aaron threw the ball to shore.  
+Roses are actually not always red.  
+
+Then raster_labels.words = {'Joanne' 'Aaron' 'Roses' 'went' 'threw' 'are' 'to' 'the' 'actually' ...... 'yesterday' 'shore' 'red'}
+
+To make the raster labels file:
+- Make sure the behavioral output files are in /Shared/MEG/Behavioral/Output_<<expt>expt>/<<subject>subject>/
+- cd /Shared/MEG/Analysis and run make_raster_labels_<expt_name> . 
+Function parameters:
+-Subject
+
+Output: raster_labels.mat in subject's expt dir
+
+*IMPORTANT: Check that the number of triggers (use count_trigs) = the length of raster_labels
+
+## Step 5: Make rasters
+
+What are rasters?  
+-One raster file is generated per MEG channel (306)  
+-Each raster is a structure containing:   
+i) raster_labels, which is a structure containing lists of different experimental conditions (sentences vs. nonwords, hard vs. easy, etc.).  
+ii) raster_data, which contains time-course data (every 1ms) for each entry in raster_labels.
+
+cd /Shared/MEG/Analysis and run convert_to_raster_good
+
+Function parameters:
+- brainstorm_db = brainstorm database
+- protocol = name of brainstorm protocol for expt
+- raster_labels_file = name of raster labels file (raster_labels.mat)
+- raster_folder = output directory
+- time = duration of epochTime (if epochTime = –500:1000ms, then time = 1501)
+- triggers = array from 1 : number of triggers used.
+ 
+E.G.
+- brainstorm_db = '~/../Shared/MEG/brainstorm/brainstorm_db';
+- protocol = '004_FED_20170216_MEG';
+- raster_labels_file = '~/../Shared/MEG/Subjects/004_FED_20170216_MEG/concepts180/raster_labels.mat';
+- raster_folder = '~/../Shared/MEG/Subjects/004_FED_20170216_MEG/concepts180/rasters';
+- time = 1501;
+- triggers = [1:9];
+
+This should output one raster file per MEG channel into the raster folder. Each raster file contains a structure with labels and corresponding data, so they're organized for the neural decoding toolbox or other analyses.
+
+## Step 6: Removing artifacts detected by Rose's ICA scripts
+- In brainstorm expand subject folder, expand the most processed raw file (i.e. MEG_012_langloc_tsss_mc_low_high_notch -> [Raw | low (XXX Hz) etc] ), double click it to open processesing options in brainstorm panel. Once raw file is opened, the right panel should have Artifacts as selectable. 
+- Select Artifacts -> Select Active Projectors
+- For both MAG and GRAD, control-all compenents and display topography and signals.
+- Remove blinks, heartbeat, and obvious artifacts.
+
+## Step 7: Attaching event raster labels to trigger times and creating preliminary multivariate datafiles (langloc)
+- The following assume you have database/protocol loaded: /mindhive/evlab/u/Shared/MEG/brainstorm/brainstorm_db/
+- In matlab >> addpath('/mindhive/evlab/u/Shared/MEG/Analysis')
+- In matlab >> make_preunivariate_data_structs(<subjectID>, expt)
+- In matab >> preprocess_with_brainstorm_importandunivar_13052019(<subjectID, expt)
+- At the end you should now see difference file A-B where A is one contrast and B is the other contrast. 
+
+Important brainstorm caveats here. If you ever stopped or re-ran preprocess_with_brainstorm_importandunivar_13052019 with an altered trigger/raster data structure, then old event markers have to be manually erased in the brainstorm GUI. One way to check this is to double-click MEG_012_langloc_tsss_mc_low_high_notch -> [Raw | low (XXX Hz) etc] ) and look at brainstorms "Events" panel. The event array sizes should match what you expect. If they do not match, right click, delete those events, and then re-run step 7.
+
+# Analysis
+## Step 8: Plotting Group and Indiv Masks using Rose's scripts
+- The following assumes you are using Matlab >= 2017
+- Exit brainstorm
+- In matlab >> Sensor_groupvsindivmask_23052019(subjlist) where sublist is a cellarray of SubjIDs
+
+## Step 9: Source localization 
+The following assumes you ran free surfer recon-all on .nii files (see Everything_Else repo)
+- Open new brainstorm in matlab >> /mindhive/evlab/u/Shared/MEG/brainstorm3_2019 
+- Select brainstorm MRI panel.
+- Right click, import anatomy folder
+- Import root folder that free surfer recon-all creates.
+- Line up fiducials (https://neuroimage.usc.edu/brainstorm/Tutorials/ImportAnatomy)
+- Run in matlab >> /mindhive/evlab/u/Shared/MEG/Analysis/Source_main_contrast_23052019 
+- Find the source model in MEG tab -> SubjID -> contrast -> Avg: Contrast -> dSPM: MEG ALL
+
+# Resources from Dimistrios and his workshops
+
+* https://cbmm.mit.edu/meg-workshop
+* https://www.dropbox.com/sh/8ub923m94uxyucy/AABTqhTqq7AyPfzBb3-XiN7ga?dl=0
