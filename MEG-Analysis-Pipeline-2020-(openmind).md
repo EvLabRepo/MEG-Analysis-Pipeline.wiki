@@ -51,6 +51,7 @@ https://neuroimage.usc.edu/brainstorm/Tutorials/Scripting
 i) Open brainstorm GUI and create a new experiment protocol  
 -cd /Shared/MEG/brainstorm/brainstorm3  
 -open matlab through an interactive [session](https://github.mit.edu/MGHPCC/OpenMind/wiki/How-to-get-an-interactive-session%3F) 
+
 -run brainstorm  
 -file --> New protocol  
 -Protocol name = expt name_<subject> (e.g. MDMath)  
