@@ -34,7 +34,7 @@ MEG_004_concepts_tsss_mc.fif
 MEG_004_concepts-1_tsss_mc.fif  
 MEG_004_concepts-2_tsss_mc.fif  
 
-iv_a) First create a folder in mindhive in which you want to copy the tsss files, and then copy the tsss files into that folder in openmind /Shared/MEG/<subject>/fif  
+iv_a) First create a folder in openmind in which you want to copy the tsss files, and then copy the tsss files into that folder in openmind /mindhive/evlab/u/Shared/MEG/<subject>/fif  
 - scp apongos@sinhue1.mit.edu:/data/neuro-data/iarpa_concept/iarpa_01/170216/
 MEG_004_concepts_tsss_mc.fif apongos@evnode.mit.edu:/mindhive/evlab/u/Shared/MEG/Subjects/004_FED_20170216_MEG/fif/MEG_004_concepts_tsss_mc.fif
 
