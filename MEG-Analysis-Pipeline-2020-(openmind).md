@@ -42,6 +42,8 @@ Our pipeline uses brainstorm, for more documentation on brainstorm's github see 
 Also available are brainstorm tutorials for high level explanations:
 https://neuroimage.usc.edu/brainstorm/Tutorials/Scripting
 
+
+### Create a protocol
 i) Open brainstorm GUI and create a new experiment protocol  
 -cd /Shared/MEG/brainstorm/brainstorm3  
 -open matlab  
@@ -52,10 +54,12 @@ i) Open brainstorm GUI and create a new experiment protocol
 -Set anatomy path to /mindhive/evlab/u/Shared/MEG/brainstorm/brainstorm_db/protocol_name/anat  
 -Set data path to /mindhive/evlab/u/Shared/MEG/brainstorm/brainstorm_db/protocol_name/data
 
-NOTE the paths above were set via recommendation from Dimitrios and brainstorm documentation that brainstorm files should exist under the brainstorm_db directory). In contrast, older experiments before 2020 were set to the Analysis path below. This can create pointer issues for brainstorm.:  
--Set anatomy path to /mindhive/evlab/u/Shared/MEG/Analysis/<protocol_name>/anat  
--Set data path to /mindhive/evlab/u/Shared/MEG/Analysis/<protocol_name>/data  
 
+### NOTE:
+
+the paths above were set via recommendation from Dimitrios and brainstorm documentation (brainstorm files should exist under the brainstorm_db directory). Do not delete or rename in the terminal, only edit files using the brainstorm GUI, otherwise this will confuse brainstorm under the hood.
+
+### Preprocess
 ii) In the same matlab session, cd to /Shared/MEG/Analysis and run preprocess_with_brainstorm_newpipeline05062019.m 
 
 Function parameters:
