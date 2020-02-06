@@ -65,6 +65,8 @@ i) Open brainstorm GUI and create a new experiment protocol
 The paths above were set via recommendation from Dimitrios and brainstorm documentation (brainstorm files should exist under the brainstorm_db directory). Do not delete or rename files/directories in the terminal, only edit files using the brainstorm GUI, otherwise this will confuse brainstorm.
 [[https://github.com/EvLabRepo/MEG-Analysis-Pipeline/blob/master/images/Screen%20Shot%202020-02-06%20at%203.32.45%20PM.png|alt=octocat]]
 
+Also, if you are new to brainstorm on openmind, you have to change your tmp folder to a location with more than 10Gb of storage. Change this on the brainstorm GUI, File -> Edit Preferences -> and change Temporary directory directory path.
+
 
 ### Preprocess
 ii) In the same matlab session, cd to /Shared/MEG/Analysis and run preprocess_with_brainstorm_newpipeline05062019.m 
