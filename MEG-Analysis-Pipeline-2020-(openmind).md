@@ -36,12 +36,10 @@ MEG_004_concepts_tsss_mc.fif apongos@evnode.mit.edu:/mindhive/evlab/u/Shared/MEG
 
 
 ## Step 2: Preprocess raw data
-
-Our pipeline uses brainstorm, for more documentation on the scripts see brainstorm's github https://github.com/brainstorm-tools/brainstorm3/tree/master/toolbox/process/functions
-
+### Background
+Our pipeline uses brainstorm, for more documentation on brainstorm's github see https://github.com/brainstorm-tools/brainstorm3/tree/master/toolbox/process/functions
 
 Also available are brainstorm tutorials for high level explanations:
-
 https://neuroimage.usc.edu/brainstorm/Tutorials/Scripting
 
 i) Open brainstorm GUI and create a new experiment protocol  
