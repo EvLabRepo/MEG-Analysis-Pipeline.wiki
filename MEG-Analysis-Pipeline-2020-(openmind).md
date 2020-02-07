@@ -163,8 +163,9 @@ This should output one raster file per MEG channel into the raster folder. Each 
 ### Note:
 Remember to remove heartbeats and blinks for both MEG and GRAD sensors. 
 
-## Step 7: Getting rigger times and creating preliminary multivariate datafiles (langloc)
-### Background: For some analyses you might want to group subsets of triggers, and compare condition1 > condition2. Trigger data can be grabbed for programmatic manipulation if you go to a specific subject's @raw_* directory within the brainstorm_db, and load data_0raw*.mat file
+## Step 7: Getting trigger times and creating preliminary multivariate datafiles (langloc)
+### Background: 
+For some analyses you might want to group subsets of triggers, and compare condition1 > condition2. Trigger data can be grabbed for programmatic manipulation if you go to a specific subject's @raw_* directory within the brainstorm_db, and load their data_0raw*.mat file.
 
 - The following assume you have database/protocol loaded: /mindhive/evlab/u/Shared/MEG/brainstorm/brainstorm_db/
 - In matlab >> addpath('/mindhive/evlab/u/Shared/MEG/Analysis')
