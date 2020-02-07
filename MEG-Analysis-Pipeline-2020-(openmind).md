@@ -149,7 +149,8 @@ This should output one raster file per MEG channel into the raster folder. Each 
 
 ## Step 6: Removing artifacts detected by Rose's ICA scripts
 - In brainstorm expand subject folder, expand the most processed raw file (i.e. MEG_012_langloc_tsss_mc_low_high_notch -> [Raw | low (XXX Hz) etc] ), double click it to open processesing options in brainstorm panel. Once raw file is opened, the right panel should have Artifacts as selectable. 
-- Select Artifacts -> Select Active Projectors
+- Select Artifacts -> Select Active Projectors 
+![](https://github.com/EvLabRepo/MEG-Analysis-Pipeline/blob/master/images/ICA.png)
 - For both MAG and GRAD, control-all compenents and display topography and signals.
 - Remove blinks, heartbeat, and obvious artifacts.
 
