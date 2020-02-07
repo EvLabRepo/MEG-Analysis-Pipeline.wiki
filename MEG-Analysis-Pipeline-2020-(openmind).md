@@ -48,16 +48,17 @@ https://neuroimage.usc.edu/brainstorm/Tutorials/Scripting
 
 
 ### Create a protocol
-i) Open brainstorm GUI and create a new experiment protocol  
+i) If you made a new experiment, make a new protocol. First open the brainstorm GUI:
 -cd /Shared/MEG/brainstorm/brainstorm3  
 -open matlab through an interactive [session](https://github.mit.edu/MGHPCC/OpenMind/wiki/How-to-get-an-interactive-session%3F). You must use matlab2015, for the preprocessing scripts, otherwise the script fails to load files.
-
--run brainstorm  
+-run in matlab >> brainstorm 
 -file --> New protocol  
 -Protocol name = expt name_<subject> (e.g. MDMath)  
 
 -Set anatomy path to /mindhive/evlab/u/Shared/MEG/brainstorm_db/protocol_name/anat  
 -Set data path to /mindhive/evlab/u/Shared/MEG/brainstorm_db/protocol_name/data
+
+If you are visiting an old protocol, file --> load protocol.
 
 
 ### NOTE:
@@ -69,7 +70,7 @@ Also, if you are new to brainstorm on openmind, you have to change your tmp fold
 
 
 ### Preprocess
-ii) In the same matlab session, cd to /Shared/MEG/Analysis and run preprocess_with_brainstorm_newpipeline05062019.m 
+ii) In the same matlab session, cd to /Shared/MEG/Analysis/Useful_Scripts_MEG_Pipeline_2020 and run preprocess_with_brainstorm_newpipeline2020.m 
 
 Function parameters:
 - expt = experiment name
