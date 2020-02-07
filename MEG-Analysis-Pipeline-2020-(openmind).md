@@ -153,10 +153,10 @@ This should output one raster file per MEG channel into the raster folder. Each 
 ![](https://github.com/EvLabRepo/MEG-Analysis-Pipeline/blob/master/images/ICA.png)
 - For both MAG and GRAD, control-all compenents and display topography and signals.
 ![](https://github.com/EvLabRepo/MEG-Analysis-Pipeline/blob/master/images/ICA_topography.png)
-- Remove blinks, heartbeat, and obvious artifacts. For example, SSP1 topography for this example looks like a blink.
+- Remove blinks, heartbeat, and obvious artifacts. For example, SSP1 topography for this example looks like a blink because the location of the dipole moments are where the eyes are located. 
 ![](https://github.com/EvLabRepo/MEG-Analysis-Pipeline/blob/master/images/blinks.png)
 
-- For an example of heartbeats, below are the topographies, ic4 looks similar to what we might expect. If ambiguous look at the  times series too! [Here](https://neuroimage.usc.edu/brainstorm/Tutorials/ArtifactsSsp#SSP:_Heartbeats) is a brainstorm tutorial for more information
+- For an example of heartbeats, below are the topographies, ic4 looks similar to what we might expect. If ambiguous look at the  times series too! Notice how the timeseries has rhythmic spikes. [Here] (https://neuroimage.usc.edu/brainstorm/Tutorials/ArtifactsSsp#SSP:_Heartbeats) is a brainstorm tutorial for more information. 
 ![](https://github.com/EvLabRepo/MEG-Analysis-Pipeline/blob/master/images/heartbeat.png)
 ![](https://github.com/EvLabRepo/MEG-Analysis-Pipeline/blob/master/images/times_series_heartbeat.png)
 
