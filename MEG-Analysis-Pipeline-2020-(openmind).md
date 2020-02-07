@@ -89,8 +89,7 @@ E.G.
 
 ## Step 3: Fix triggers
 
-Unfortunately the MEG likes to spit out extra triggers (about 7 in 10,000). 
-cd /Shared/MEG/Analysis and run fix_trigs_<expt_name>. In response, Dimitrios wrote lines of code to fix some of these cases which can be found [here](https://www.dropbox.com/s/iblrtvzef3f6t4y/fix_triggers_bst_script.m?dl=0). To see how this fits into the pipeline, find section fix spurious code events in preprocess_with_brainstorm_newpipeline_2020()
+Unfortunately the MEG likes to spit out extra triggers (about 7 in 10,000). In response, Dimitrios wrote lines of code to fix some of these cases which can be found [here](https://www.dropbox.com/s/iblrtvzef3f6t4y/fix_triggers_bst_script.m?dl=0). To see how this fits into the pipeline, find section fix spurious code events in preprocess_with_brainstorm_newpipeline_2020(). You should check that your events match what you expect. If they are not fixed even after running Dimitrios's code, you may have to make your own fix_triggers script.
 
 Function parameters: 
 -Subject 
