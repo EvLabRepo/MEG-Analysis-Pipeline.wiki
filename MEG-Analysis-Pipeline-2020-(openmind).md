@@ -160,6 +160,9 @@ This should output one raster file per MEG channel into the raster folder. Each 
 ![](https://github.com/EvLabRepo/MEG-Analysis-Pipeline/blob/master/images/heartbeat.png)
 ![](https://github.com/EvLabRepo/MEG-Analysis-Pipeline/blob/master/images/times_series_heartbeat.png)
 
+### Note:
+Remember to remove heartbeats and blinks for both MEG and GRAD sensors. 
+
 ## Step 7: Attaching event raster labels to trigger times and creating preliminary multivariate datafiles (langloc)
 - The following assume you have database/protocol loaded: /mindhive/evlab/u/Shared/MEG/brainstorm/brainstorm_db/
 - In matlab >> addpath('/mindhive/evlab/u/Shared/MEG/Analysis')
