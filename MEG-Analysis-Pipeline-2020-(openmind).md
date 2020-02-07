@@ -153,9 +153,12 @@ This should output one raster file per MEG channel into the raster folder. Each 
 ![](https://github.com/EvLabRepo/MEG-Analysis-Pipeline/blob/master/images/ICA.png)
 - For both MAG and GRAD, control-all compenents and display topography and signals.
 ![](https://github.com/EvLabRepo/MEG-Analysis-Pipeline/blob/master/images/ICA_topography.png)
-- Remove blinks, heartbeat, and obvious artifacts. For example, SSP1 topography for this example looks like a blink. IC1 in the picture below that looks like a heartbeat.
+- Remove blinks, heartbeat, and obvious artifacts. For example, SSP1 topography for this example looks like a blink.
 ![](https://github.com/EvLabRepo/MEG-Analysis-Pipeline/blob/master/images/blinks.png)
+
+- For an example of heartbeats, below are the topographies, ic4 looks similar to what we might expect. If ambiguous look at the  times series too! [Here](https://neuroimage.usc.edu/brainstorm/Tutorials/ArtifactsSsp#SSP:_Heartbeats) is a brainstorm tutorial for more information
 ![](https://github.com/EvLabRepo/MEG-Analysis-Pipeline/blob/master/images/heartbeat.png)
+![](https://github.com/EvLabRepo/MEG-Analysis-Pipeline/blob/master/images/times_series_heartbeat.png)
 
 ## Step 7: Attaching event raster labels to trigger times and creating preliminary multivariate datafiles (langloc)
 - The following assume you have database/protocol loaded: /mindhive/evlab/u/Shared/MEG/brainstorm/brainstorm_db/
