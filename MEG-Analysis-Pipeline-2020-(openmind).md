@@ -171,7 +171,7 @@ For some analyses you might want to group subsets of triggers, and compare condi
 - In matlab >> addpath('/mindhive/evlab/u/Shared/MEG/Analysis')
 - In matlab >> make_preunivariate_data_structs(<subjectID>, expt)
 - In matab >> preprocess_with_brainstorm_importandunivar_13052019(<subjectID, expt)
-- At the end you should now see difference file A-B where A is one contrast and B is the other contrast. 
+- At the end you should now see difference file A-B where A is one condition and B is the other condition. 
 
 Important brainstorm caveats here. If you ever stopped or re-ran preprocess_with_brainstorm_importandunivar_13052019 with an altered trigger/raster data structure, then old event markers have to be manually erased in the brainstorm GUI. One way to check this is to double-click MEG_012_langloc_tsss_mc_low_high_notch -> [Raw | low (XXX Hz) etc] ) and look at brainstorms "Events" panel. The event array sizes should match what you expect. If they do not match, right click, delete those events, and then re-run step 7.
 
