@@ -46,14 +46,13 @@ Our pipeline uses brainstorm, for more documentation on brainstorm's github see 
 Also available are brainstorm tutorials for high level explanations:
 https://neuroimage.usc.edu/brainstorm/Tutorials/Scripting
 
-
 ### Create a protocol
 i) If you made a new experiment, make a new protocol. First open the brainstorm GUI:
--cd /Shared/MEG/brainstorm/brainstorm3  
--open matlab through an interactive [session](https://github.mit.edu/MGHPCC/OpenMind/wiki/How-to-get-an-interactive-session%3F). You must use matlab2015, for the preprocessing scripts, otherwise the script fails to load files.
--run in matlab >> brainstorm 
--file --> New protocol  
--Protocol name = expt name_<subject> (e.g. MDMath)  
+* cd /Shared/MEG/brainstorm/brainstorm3  
+* open matlab through an interactive [session](https://github.mit.edu/MGHPCC/OpenMind/wiki/How-to-get-an-interactive-session%3F). You must use matlab2015, for the preprocessing scripts, otherwise the script fails to load files.
+* run in matlab >> brainstorm 
+* file --> New protocol  
+* Protocol name = expt name_<subject> (e.g. MDMath)  
 
 -Set anatomy path to /mindhive/evlab/u/Shared/MEG/brainstorm_db/protocol_name/anat  
 -Set data path to /mindhive/evlab/u/Shared/MEG/brainstorm_db/protocol_name/data
