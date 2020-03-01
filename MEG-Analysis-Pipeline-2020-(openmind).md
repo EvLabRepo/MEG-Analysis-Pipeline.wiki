@@ -8,35 +8,36 @@ Files are stored on the MEG server called Sinhue. To get access to this server, 
 i) From a terminal, enter Sinhue (server where MEG data is saved). 
 - ssh user_name@sinhue1.mit.edu
 
-
 ii) cd to folder where MEG data gets saved, and make sure you see the relevant fif files. 
 - cd /data/neuro-data/<protocol_name>/<iarpa_subject>/<<date>date>/<<subject>subject>
 
 E.G. cd /data/neuro-data/iarpa_concept/iarpa_01/170216/004_FED_20170216_MEG
 
+iii) Rename files so they match the naming convention FED_MEG_YYYYMMDDx_exptname
+
 iii) Run maxfilter (standard filtering algorithm)  
 - /opt/neuromag/bin/util/maxfilter -f *current_file.fif* -st -trans *file1.fif* -movecomp
 
 *For longer MEG tasks there will probably be multiple fif files. E.G:   
-MEG_004_concepts.fif  
-MEG_004_concepts-1.fif  
-MEG_004_concepts-2.fif
+FED_MEG_20200713a_expt.fif  
+FED_MEG_20200713a_expt-1.fif  
+FED_MEG_20200713a_expt-2.fif
 
 *If only one fif file exists for a task, then current_file = file1
 
 Run maxfilter once per file:   
-- /opt/neuromag/bin/util/maxfilter -f MEG_004_concepts.fif -st -trans MEG_004_concepts.fif -movecomp  
-- /opt/neuromag/bin/util/maxfilter -f MEG_004_concepts-1.fif -st -trans MEG_004_concepts.fif -movecomp  
-- /opt/neuromag/bin/util/maxfilter -f MEG_004_concepts-2.fif -st -trans MEG_004_concepts.fif -movecomp  
+- /opt/neuromag/bin/util/maxfilter -f FED_MEG_20200713a_expt.fif -st -trans FED_MEG_20200713a_expt.fif -movecomp  
+- /opt/neuromag/bin/util/maxfilter -f FED_MEG_20200713a_expt-1.fif -st -trans FED_MEG_20200713a_expt.fif -movecomp  
+- /opt/neuromag/bin/util/maxfilter -f FED_MEG_20200713a_expt-2.fif -st -trans FED_MEG_20200713a_expt.fif -movecomp  
 
 Output will look like:   
-MEG_004_concepts_tsss_mc.fif  
-MEG_004_concepts-1_tsss_mc.fif  
-MEG_004_concepts-2_tsss_mc.fif  
+FED_MEG_20200713a_expt_tsss_mc.fif  
+FED_MEG_20200713a_expt-1_tsss_mc.fif  
+FED_MEG_20200713a_expt-2_tsss_mc.fif  
 
 iv_a) First create a folder in openmind in which you want to copy the tsss files, and then copy the tsss files into that folder in openmind /mindhive/evlab/u/Shared/MEG/<subject>/fif  
 - scp apongos@sinhue1.mit.edu:/data/neuro-data/iarpa_concept/iarpa_01/170216/
-MEG_004_concepts_tsss_mc.fif apongos@evnode.mit.edu:/mindhive/evlab/u/Shared/MEG/Subjects/004_FED_20170216_MEG/fif/MEG_004_concepts_tsss_mc.fif
+FED_MEG_20200713a_expts_tsss_mc.fif apongos@evnode.mit.edu:/mindhive/evlab/u/Shared/MEG/Subjects/004_FED_20170216_MEG/FED_MEG_20200713a_expt_tsss_mc.fif
 
 
 ## Step 2: Preprocess raw data
