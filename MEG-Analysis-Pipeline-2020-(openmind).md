@@ -88,7 +88,7 @@ E.G.
 - epochTime = [-0.5, 1] %from -500ms to 1000ms relative to trigger onset
 
 
-## Step 6: Removing artifacts detected by Rose's ICA scripts and brainstorm's SSP
+## Step 3: Removing artifacts detected by Rose's ICA scripts and brainstorm's SSP
 - In brainstorm expand subject folder, expand the most processed raw file (i.e. MEG_012_langloc_tsss_mc_low_high_notch -> [Raw | low (XXX Hz) etc] ), double click it to open processesing options in brainstorm panel. Once raw file is opened, the right panel should have Artifacts as selectable. 
 - Select Artifacts -> Select Active Projectors 
 ![](https://github.com/EvLabRepo/MEG-Analysis-Pipeline/blob/master/images/ICA.png)
@@ -104,7 +104,7 @@ E.G.
 ### Note:
 Remember to remove heartbeats and blinks for both MEG and GRAD sensors. 
 
-## Step 7: Getting trigger times and creating preliminary multivariate datafiles (langloc)
+## Step 4: Getting trigger times and creating preliminary multivariate datafiles (langloc)
 ### Background: 
 For some analyses you might want to group subsets of triggers, and compare condition1 > condition2. Trigger data can be grabbed for programmatic manipulation if you go to a specific subject's @raw_* directory within the brainstorm_db, and load their data_0raw*.mat file.
 
@@ -122,7 +122,7 @@ Important brainstorm caveats here. If you ever stopped or re-ran preprocess_with
 - Exit brainstorm
 - In matlab >> Sensor_groupvsindivmask_23052019(subjlist) where sublist is a cellarray of SubjIDs
 
-## Step 9: Source localization 
+## Step 5: Source localization 
 The following assumes you ran free surfer recon-all on .nii files (see Everything_Else repo)
 - Open new brainstorm in matlab >> /mindhive/evlab/u/Shared/MEG/brainstorm3_2019 
 - Select brainstorm MRI panel.
