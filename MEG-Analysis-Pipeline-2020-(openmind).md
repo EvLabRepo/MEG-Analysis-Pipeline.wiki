@@ -116,13 +116,17 @@ For some analyses you might want to group subsets of triggers, and compare condi
 
 Important brainstorm caveats here. If you ever stopped or re-ran preprocess_with_brainstorm_importandunivar_13052019 with an altered trigger/raster data structure, then old event markers have to be manually erased in the brainstorm GUI. One way to check this is to double-click MEG_012_langloc_tsss_mc_low_high_notch -> [Raw | low (XXX Hz) etc] ) and look at brainstorms "Events" panel. The event array sizes should match what you expect. If they do not match, right click, delete those events, and then re-run step 7.
 
+## Convert brainstorm structs to mat structs for Eghbal's pipeline.
+- matlab >> get_all_langloc2020_subjs_AllTime_blocks
+- matlab >> crunch_all_langloc2020_subjs
+
 # Analysis
 ## Step 8: Plotting Group and Indiv Masks using Rose's scripts
 - The following assumes you are using Matlab >= 2017
 - Exit brainstorm
 - In matlab >> Sensor_groupvsindivmask_23052019(subjlist) where sublist is a cellarray of SubjIDs
 
-## Step 5: Source localization 
+## Step SL: Source localization 
 The following assumes you ran free surfer recon-all on .nii files (see Everything_Else repo)
 - Open new brainstorm in matlab >> /mindhive/evlab/u/Shared/MEG/brainstorm3_2019 
 - Select brainstorm MRI panel.
