@@ -73,7 +73,7 @@ Also, if you are new to brainstorm on openmind, you have to change your tmp fold
 ### Background
 Notice the directory structure. 
 ![](https://github.com/EvLabRepo/MEG-Analysis-Pipeline/blob/master/images/preprocess_direct_structure.png)
-There are three scripts for preprocessing and directories for project specific processing. In summary, preprocess_with_brainstorm_newpipeline_2020.m is the wrapper scripts that does low-pass, high-pass, notch filter, and artifact detection. The script get_conds_array_from_expt lists project specific arrays of critical triggers codes, which should be updated if you have a new experiment. Finally, Senosor_group_vs_indiv_masks_correl_oddeven_2020.m is run after preprocessing to see which electrodes are significant. 
+There are project specific folders and three scripts for preprocessing. In summary, preprocess_with_brainstorm_newpipeline_2020.m is the wrapper script that does low-pass, high-pass, notch filter, and artifact detection. The script get_conds_array_from_expt lists project specific arrays of critical triggers codes, which should be updated if you have a new experiment. Finally, Senosor_group_vs_indiv_masks_correl_oddeven_2020.m is run after preprocessing to see which electrodes are significant. 
 ii) In the same matlab session, cd to /Shared/MEG/Analysis/Useful_Scripts_MEG_Pipeline_2020 and run preprocess_with_brainstorm_newpipeline2020.m 
 
 Function parameters:
@@ -86,9 +86,9 @@ Function parameters:
 
 
 E.G.
-- expt = 'concepts'
-- RawFilePath = '~/../Shared/MEG/Subjects/004_FED_20170216_MEG/fif/'
-- fileNames = {'MEG_004_concepts_tsss_mc.fif' ; 'MEG_004_concepts-1_tsss_mc.fif' ; 'MEG_004_concepts-2_tsss_mc.fif'};
+- expt = 'langloc2020'
+- RawFilePath = '/mindhive/evlab/u/Shared/MEG/Projects/langloc2020/'
+- fileNames = {'FED_MEG_20200112a_langloc_tsss_mc.fif'; 'FED_MEG_20200112a_langloc-1_tsss_mc.fif'; 'FED_MEG_20200112a_langlo-2c_tsss_mc.fif'};
 - epochTime = [-0.5, 1] %from -500ms to 1000ms relative to trigger onset
 
 
