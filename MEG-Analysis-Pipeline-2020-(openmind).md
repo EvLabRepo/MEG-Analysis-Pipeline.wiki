@@ -15,7 +15,7 @@ ii) cd to folder where MEG data gets saved, and make sure you see the relevant f
 
 E.G. cd /data/neuro-data/iarpa_concept/iarpa_01/170216/004_FED_20170216_MEG
 
-iii) Rename files so they match the naming convention FED_MEG_YYYYMMDDx_exptname
+iii) Rename files so they match the naming convention UID_FED_MEG_YYYYMMDDx_exptname
 
 iii) Run maxfilter (standard filtering algorithm)  
 - /opt/neuromag/bin/util/maxfilter -f *current_file.fif* -st -trans *file1.fif* -movecomp
