@@ -1,7 +1,9 @@
 # Preprocessing
 ### Background:
 
-Files are stored on the MEG server called Sinhue. To get access to this server, email Dimitrios Pantazis pantazis@mit.edu. Department wide preprocessing, like maxfilter, is done on sinhue. Information for new users can be found [here](https://www.dropbox.com/sh/b1ht4i9m1r0wfd1/AABUtNkiqWeo5yUlRTI-cBZJa?dl=0). Then, we move files to openmind to do more detailed processing. For information on openmind see [openmind's github](https://github.mit.edu/MGHPCC/OpenMind/wiki)
+If you are new to the MEG space at BCS, information about the MEG data collection system can be found [here](https://www.dropbox.com/sh/b1ht4i9m1r0wfd1/AABUtNkiqWeo5yUlRTI-cBZJa?dl=0).
+
+After you are done collecting data, raw MEG files are stored on the MEG server called Sinhue. To get access to this server, email Dimitrios Pantazis pantazis@mit.edu. Department wide preprocessing, like maxfilter, is done on sinhue. More detailed information on this can be found below. After maxfilter is done, move files to openmind to do evlab preprocessing. For information on openmind see [openmind's github](https://github.mit.edu/MGHPCC/OpenMind/wiki)
 
 ## Step 1: Maxfilter raw data on Sinhue, then transfer to Openmind/evnode
 
