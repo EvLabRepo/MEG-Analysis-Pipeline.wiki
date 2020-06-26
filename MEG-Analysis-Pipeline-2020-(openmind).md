@@ -86,12 +86,14 @@ Function parameters:
 
 
 E.G.
-- expt = 'langloc2020'
-- RawFilePath = '/mindhive/evlab/u/Shared/MEG/Projects/langloc2020/'
-- fileNames = {'FED_MEG_20200112a_langloc_tsss_mc.fif'; 'FED_MEG_20200112a_langloc-1_tsss_mc.fif'; 'FED_MEG_20200112a_langlo-2c_tsss_mc.fif'};
-- epochTime = [-0.5, 1] %from -500ms to 1000ms relative to trigger onset
+ -addpath('../')
+ -expt = 'langloc2020';
+ -RawFilePath = '/mindhive/evlab/u/Shared/MEG/Projects/langloc2020/';
+ -fileNames = {'FED_MEG_20200112a_langloc_tsss_mc.fif'};
+ -delay_sec = 0;
 
-I write scripts to preprocess all of the subjects at once. See langloc2020/script_preprocess_langloc2020.m as an example.
+
+I write scripts to preprocess all of the subjects in a for loop. See langloc2020/script_preprocess_langloc2020.m as an example.
 
 
 ## Step 3: Removing artifacts detected by Rose's ICA scripts and brainstorm's SSP
