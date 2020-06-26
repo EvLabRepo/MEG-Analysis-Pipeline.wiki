@@ -46,8 +46,6 @@ FED_MEG_20200713a_expts_tsss_mc.fif apongos@evnode.mit.edu:/mindhive/evlab/u/Sha
 ### Background
 Our pipeline uses brainstorm, for more documentation on brainstorm's [tutorials](https://neuroimage.usc.edu/brainstorm/Tutorials/Scripting) and [github](https://github.com/brainstorm-tools/brainstorm3/tree/master/toolbox/process/functions)
 
-Also available are brainstorm tutorials for high level explanations:
-https://neuroimage.usc.edu/brainstorm/Tutorials/Scripting
 
 ### Create a protocol
 i) If you made a new experiment, make a new protocol. First open the brainstorm GUI:
