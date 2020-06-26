@@ -91,6 +91,8 @@ E.G.
 - fileNames = {'FED_MEG_20200112a_langloc_tsss_mc.fif'; 'FED_MEG_20200112a_langloc-1_tsss_mc.fif'; 'FED_MEG_20200112a_langlo-2c_tsss_mc.fif'};
 - epochTime = [-0.5, 1] %from -500ms to 1000ms relative to trigger onset
 
+I write scripts to preprocess all of the subjects at once. See langloc2020/script_preprocess_langloc2020.m as an example.
+
 
 ## Step 3: Removing artifacts detected by Rose's ICA scripts and brainstorm's SSP
 - In brainstorm expand subject folder, expand the most processed raw file (i.e. MEG_012_langloc_tsss_mc_low_high_notch -> [Raw | low (XXX Hz) etc] ), double click it to open processesing options in brainstorm panel. Once raw file is opened, the right panel should have Artifacts as selectable. 
