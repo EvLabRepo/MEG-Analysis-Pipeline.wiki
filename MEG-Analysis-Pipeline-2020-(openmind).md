@@ -42,16 +42,16 @@ iv_a) First create a folder in openmind in which you want to copy the tsss files
 FED_MEG_20200713a_expts_tsss_mc.fif apongos@evnode.mit.edu:/mindhive/evlab/u/Shared/MEG/Subjects/004_FED_20170216_MEG/FED_MEG_20200713a_expt_tsss_mc.fif
 
 
-## Step 2: Preprocess raw data
+## Step 2a: Create new Protocol
 ### Background
-Our pipeline uses brainstorm, for more documentation on brainstorm's [tutorials](https://neuroimage.usc.edu/brainstorm/Tutorials/Scripting) and [github](https://github.com/brainstorm-tools/brainstorm3/tree/master/toolbox/process/functions)
+Our preprocessing pipeline uses brainstorm, for more documentation on brainstorm's [tutorials](https://neuroimage.usc.edu/brainstorm/Tutorials/Scripting) and [github](https://github.com/brainstorm-tools/brainstorm3/tree/master/toolbox/process/functions). For definition of terms like "protocol", familiarize yourself with the [tutorials](https://neuroimage.usc.edu/brainstorm/Tutorials/Scripting).
 
 
 ### Create a protocol
-i) If you made a new experiment, make a new protocol. First open the brainstorm GUI:
-* cd /mindhive/evlab/u/Shared/MEG/brainstorm/brainstorm3  
-* open matlab through an interactive [session](https://github.mit.edu/MGHPCC/OpenMind/wiki/How-to-get-an-interactive-session%3F). You must use matlab2015, for the preprocessing scripts, otherwise the script fails to load files. (However, I am actively testing with matlab2019a, since Dimitrios highly recommended updating brainstorm). 
-* run in matlab >> brainstorm 
+i) If you made a new experiment, make a new protocol. You should only have to do this once per experiment. First open the brainstorm GUI:
+* cd /mindhive/evlab/u/Shared/MEG/brainstorm2020 
+* open matlab through an interactive [session](https://github.mit.edu/MGHPCC/OpenMind/wiki/How-to-get-an-interactive-session%3F).
+* run the brainstorm initialization script in matlab >> brainstorm 
 * file --> New protocol  
 * Protocol name = expt name_<subject> (e.g. MDMath)  
 
@@ -69,7 +69,11 @@ The paths above were set via recommendation from Dimitrios and brainstorm docume
 Also, if you are new to brainstorm on openmind, you have to change your tmp folder to a location with more than 10Gb of storage. Change this on the brainstorm GUI, File -> Edit Preferences -> and change Temporary directory directory path.
 
 
-### Preprocess
+## Step 2b: Preprocess
+### Background
+Notice the directory structure. 
+![](https://github.com/EvLabRepo/MEG-Analysis-Pipeline/blob/master/images/preprocess_direct_structure.png)
+There are three scripts for preprocessing and directories for project specific processing. In summary, preprocess_with_brainstorm_newpipeline_2020.m is the wrapper scripts that does low-pass, high-pass, notch filter, and artifact detection. The script get_conds_array_from_expt lists project specific arrays of critical triggers codes, which should be updated if you have a new experiment. Finally, Senosor_group_vs_indiv_masks_correl_oddeven_2020.m is run after preprocessing to see which electrodes are significant. 
 ii) In the same matlab session, cd to /Shared/MEG/Analysis/Useful_Scripts_MEG_Pipeline_2020 and run preprocess_with_brainstorm_newpipeline2020.m 
 
 Function parameters:
