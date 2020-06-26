@@ -108,7 +108,7 @@ I write scripts to preprocess all of the subjects at once. See langloc2020/scrip
 ![](https://github.com/EvLabRepo/MEG-Analysis-Pipeline/blob/master/images/times_series_heartbeat.png)
 
 ### Note:
-Remember to remove heartbeats and blinks for both MEG and GRAD sensors. 
+Remember to remove heartbeats and blinks for both MAG and GRAD sensors. 
 
 ## Step 4: Getting trigger times and creating preliminary multivariate datafiles (langloc)
 ### Background: 
