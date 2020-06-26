@@ -44,7 +44,7 @@ FED_MEG_20200713a_expts_tsss_mc.fif apongos@evnode.mit.edu:/mindhive/evlab/u/Sha
 
 ## Step 2: Preprocess raw data
 ### Background
-Our pipeline uses brainstorm, for more documentation on brainstorm's github see https://github.com/brainstorm-tools/brainstorm3/tree/master/toolbox/process/functions
+Our pipeline uses brainstorm, for more documentation on brainstorm's [tutorials] (https://neuroimage.usc.edu/brainstorm/Tutorials/Scripting) and [github] (https://github.com/brainstorm-tools/brainstorm3/tree/master/toolbox/process/functions)
 
 Also available are brainstorm tutorials for high level explanations:
 https://neuroimage.usc.edu/brainstorm/Tutorials/Scripting
