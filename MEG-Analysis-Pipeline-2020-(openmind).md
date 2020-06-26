@@ -112,6 +112,12 @@ I write scripts to preprocess all of the subjects in a for loop. See langloc2020
 ### Note:
 Remember to remove heartbeats and blinks for both MAG and GRAD sensors. 
 
+## Convert brainstorm structs to crunch structs for Eghbal's pipeline.
+### Background:
+Although we could do most analyses directly in brainstorm, we wrote scripts to convert the brainstorm structs into a 'crunched' format so that we can readily use Eghbal's ECoG scripts on the MEG data. 
+- matlab >> get_all_langloc2020_subjs_AllTime_blocks
+- matlab >> crunch_all_langloc2020_subjs
+
 ## Step 4: Getting trigger times and creating preliminary multivariate datafiles (langloc)
 ### Background: 
 For some analyses you might want to group subsets of triggers, and compare condition1 > condition2. Trigger data can be grabbed for programmatic manipulation if you go to a specific subject's @raw_* directory within the brainstorm_db, and load their data_0raw*.mat file.
@@ -124,9 +130,6 @@ For some analyses you might want to group subsets of triggers, and compare condi
 
 Important brainstorm caveats here. If you ever stopped or re-ran preprocess_with_brainstorm_importandunivar_13052019 with an altered trigger/raster data structure, then old event markers have to be manually erased in the brainstorm GUI. One way to check this is to double-click MEG_012_langloc_tsss_mc_low_high_notch -> [Raw | low (XXX Hz) etc] ) and look at brainstorms "Events" panel. The event array sizes should match what you expect. If they do not match, right click, delete those events, and then re-run step 7.
 
-## Convert brainstorm structs to mat structs for Eghbal's pipeline.
-- matlab >> get_all_langloc2020_subjs_AllTime_blocks
-- matlab >> crunch_all_langloc2020_subjs
 
 # Analysis
 ## Step 8: Plotting Group and Indiv Masks using Rose's scripts
