@@ -7,7 +7,7 @@ After you are done collecting data, raw MEG files are stored on the MEG server c
 
 ## Step 1: Maxfilter raw data on Sinhue, then transfer to Openmind/evnode
 
-i) From a terminal, enter Sinhue (server where MEG data is saved). 
+i) From a terminal, ssh into Sinhue. 
 - ssh user_name@sinhue1.mit.edu
 
 ii) cd to folder where MEG data gets saved, and make sure you see the relevant fif files. 
