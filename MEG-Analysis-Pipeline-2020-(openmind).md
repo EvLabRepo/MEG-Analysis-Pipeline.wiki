@@ -8,17 +8,17 @@ After you are done collecting data, raw MEG files are stored on the MEG server c
 ## Step 1: Maxfilter raw data on Sinhue, then transfer to Openmind/evnode
 
 i) From a terminal, ssh into Sinhue. 
-- ssh user_name@sinhue1.mit.edu
+- `ssh user_name@sinhue1.mit.edu`
 
 ii) cd to folder where MEG data gets saved, and make sure you see the relevant fif files. 
-- cd /data/neuro-data/<protocol_name>/<iarpa_subject>/<<date>date>/<<subject>subject>
+- `cd /data/neuro-data/<protocol_name>/<iarpa_subject>/<<date>date>/<<subject>subject>`
 
-E.G. cd /data/neuro-data/iarpa_concept/iarpa_01/170216/004_FED_20170216_MEG
+E.G. `cd /data/neuro-data/iarpa_concept/iarpa_01/170216/004_FED_20170216_MEG`
 
 iii) Rename files so they match the naming convention UID_FED_MEG_YYYYMMDDx_exptname
 
 iii) Run maxfilter (standard filtering algorithm)  
-- /opt/neuromag/bin/util/maxfilter -f *current_file.fif* -st -trans *file1.fif* -movecomp
+- `/opt/neuromag/bin/util/maxfilter -f *current_file.fif* -st -trans *file1.fif* -movecomp`
 
 *For longer MEG tasks there will probably be multiple fif files. E.G:   
 FED_MEG_20200713a_expt.fif  
@@ -38,8 +38,8 @@ FED_MEG_20200713a_expt-1_tsss_mc.fif
 FED_MEG_20200713a_expt-2_tsss_mc.fif  
 
 iv_a) First create a folder in openmind in which you want to copy the tsss files, and then copy the tsss files into that folder in openmind /mindhive/evlab/u/Shared/MEG/<subject>/fif  
-- scp apongos@sinhue1.mit.edu:/data/neuro-data/iarpa_concept/iarpa_01/170216/
-FED_MEG_20200713a_expts_tsss_mc.fif apongos@evnode.mit.edu:/mindhive/evlab/u/Shared/MEG/Subjects/004_FED_20170216_MEG/FED_MEG_20200713a_expt_tsss_mc.fif
+- `scp apongos@sinhue1.mit.edu:/data/neuro-data/iarpa_concept/iarpa_01/170216/
+FED_MEG_20200713a_expts_tsss_mc.fif apongos@evnode.mit.edu:/mindhive/evlab/u/Shared/MEG/Subjects/004_FED_20170216_MEG/FED_MEG_20200713a_expt_tsss_mc.fif`
 
 
 ## Step 2a: Create new Protocol
@@ -49,9 +49,9 @@ Our preprocessing pipeline uses brainstorm, for more documentation on brainstorm
 
 ### Create a protocol
 i) If you made a new experiment, make a new protocol. You should only have to do this once per experiment. First open the brainstorm GUI:
-* cd /mindhive/evlab/u/Shared/MEG/brainstorm2020 
+* `cd /mindhive/evlab/u/Shared/MEG/brainstorm2020`
 * open matlab through an interactive [session](https://github.mit.edu/MGHPCC/OpenMind/wiki/How-to-get-an-interactive-session%3F).
-* run the brainstorm initialization script in matlab >> brainstorm 
+* run the brainstorm initialization script in matlab `>> brainstorm`
 * file --> New protocol  
 * Protocol name = expt name_<subject> (e.g. MDMath)  
 
@@ -76,12 +76,17 @@ Notice the directory structure.
 There are project specific folders and three scripts for preprocessing. In summary, **preprocess_with_brainstorm_newpipeline_2020.m** is the wrapper script that does low-pass, high-pass, notch filter, and artifact detection. The script **get_conds_array_from_expt.m** lists project specific arrays of critical triggers codes, which should be updated if you have a new experiment. Finally, **Senosor_group_vs_indiv_masks_correl_oddeven_2020.m** is run after preprocessing to see which electrodes are significant. 
 
 ### Preprocessing script GUI
-In the same matlab session, cd to /Shared/MEG/Analysis/Useful_Scripts_MEG_Pipeline_2020 and run preprocess_with_brainstorm_newpipeline2020.m.
+In the same matlab session, cd to /Shared/MEG/Analysis/Useful_Scripts_MEG_Pipeline_2020 and run 
+
+`preprocess_with_brainstorm_newpipeline2020.m.`
 
 ## Preprocessing sbatch
 We can preprocess each subject at the same time using sbatch. To see a working example:
+
 `cd /mindhive/evlab/u/Shared/MEG/Analysis/Useful_Scripts_MEG_Pipeline_2020/sbatch_preprocess/langloc2020/` 
+
 `bash bash_preprocess_all_langloc2020.sh`
+
 Function parameters:
 - expt = experiment name
 - RawFilePath = path to fif files
