@@ -19,11 +19,11 @@ iii) Rename files so they match the naming convention UID_FED_MEG_YYYYMMDDx_expt
 
 iii) Run maxfilter (standard filtering algorithm)  
 - `/opt/neuromag/bin/util/maxfilter -f *current_file.fif* -st -trans *file1.fif* -movecomp`
-> For longer MEG tasks there will probably be multiple fif files. E.G:   
-FED_MEG_20200713a_expt.fif  
-FED_MEG_20200713a_expt-1.fif  
-FED_MEG_20200713a_expt-2.fif
-> *If only one fif file exists for a task, then current_file = file1
+   -For longer MEG tasks there will probably be multiple fif files. E.G:   
+    FED_MEG_20200713a_expt.fif  
+    FED_MEG_20200713a_expt-1.fif  
+    FED_MEG_20200713a_expt-2.fif
+   -If only one fif file exists for a task, then current_file = file1
 
 
 Run maxfilter once per file:   
@@ -72,7 +72,7 @@ Also, if you are new to brainstorm on openmind, you have to change your tmp fold
 ### Background
 Notice the directory structure. 
 ![](https://github.com/EvLabRepo/MEG-Analysis-Pipeline/blob/master/images/preprocess_direct_structure.png)
-There are project specific folders and three scripts for preprocessing. In summary, **preprocess_with_brainstorm_newpipeline_2020.m** is the wrapper script that does low-pass, high-pass, notch filter, and artifact detection. The script **get_conds_array_from_expt.m** lists project specific arrays of critical triggers codes, which should be updated if you have a new experiment. Finally, **Senosor_group_vs_indiv_masks_correl_oddeven_2020.m** is run after preprocessing to see which electrodes are significant. 
+There are project specific folders (i.e. langloc2020, MSIT, ect.) and three scripts for preprocessing. In summary, **preprocess_with_brainstorm_newpipeline_2020.m** is the wrapper script that does low-pass, high-pass, notch filter, and artifact detection. The script **get_conds_array_from_expt.m** lists project specific arrays of critical triggers codes, which should be updated if you have a new experiment. Finally, **Senosor_group_vs_indiv_masks_correl_oddeven_2020.m** is run after preprocessing to see which electrodes are significant. 
 
 ### Preprocessing script GUI
 In the same matlab session, cd to /Shared/MEG/Analysis/Useful_Scripts_MEG_Pipeline_2020 and run 
