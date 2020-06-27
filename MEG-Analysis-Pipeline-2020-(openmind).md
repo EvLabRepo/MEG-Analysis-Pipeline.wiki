@@ -13,28 +13,28 @@ i) From a terminal, ssh into Sinhue.
 ii) cd to folder where MEG data gets saved, and make sure you see the relevant fif files. 
 - `cd /data/neuro-data/<protocol_name>/<iarpa_subject>/<<date>date>/<<subject>subject>`
 
-E.G. `cd /data/neuro-data/iarpa_concept/iarpa_01/170216/004_FED_20170216_MEG`
+- E.G. `cd /data/neuro-data/iarpa_concept/iarpa_01/170216/004_FED_20170216_MEG`
 
 iii) Rename files so they match the naming convention UID_FED_MEG_YYYYMMDDx_exptname
 
 iii) Run maxfilter (standard filtering algorithm)  
 - `/opt/neuromag/bin/util/maxfilter -f *current_file.fif* -st -trans *file1.fif* -movecomp`
-   -For longer MEG tasks there will probably be multiple fif files. E.G:   
+   - For longer MEG tasks there will probably be multiple fif files. E.G:   
     FED_MEG_20200713a_expt.fif  
     FED_MEG_20200713a_expt-1.fif  
     FED_MEG_20200713a_expt-2.fif
-   -If only one fif file exists for a task, then current_file = file1
+   - If only one fif file exists for a task, then current_file = file1
 
 
-Run maxfilter once per file:   
-- /opt/neuromag/bin/util/maxfilter -f FED_MEG_20200713a_expt.fif -st -trans FED_MEG_20200713a_expt.fif -movecomp  
-- /opt/neuromag/bin/util/maxfilter -f FED_MEG_20200713a_expt-1.fif -st -trans FED_MEG_20200713a_expt.fif -movecomp  
-- /opt/neuromag/bin/util/maxfilter -f FED_MEG_20200713a_expt-2.fif -st -trans FED_MEG_20200713a_expt.fif -movecomp  
+- Run maxfilter once per file:   
+  - `/opt/neuro mag/bin/util/maxfilter -f FED_MEG_20200713a_expt.fif -st -trans FED_MEG_20200713a_expt.fif -movecomp`  
+  - `/opt/neuromag/bin/util/maxfilter -f FED_MEG_20200713a_expt-1.fif -st -trans FED_MEG_20200713a_expt.fif -movecomp`  
+  - `/opt/neuromag/bin/util/maxfilter -f FED_MEG_20200713a_expt-2.fif -st -trans FED_MEG_20200713a_expt.fif -movecomp` 
 
 Output will look like:   
-FED_MEG_20200713a_expt_tsss_mc.fif  
-FED_MEG_20200713a_expt-1_tsss_mc.fif  
-FED_MEG_20200713a_expt-2_tsss_mc.fif  
+> FED_MEG_20200713a_expt_tsss_mc.fif  
+> FED_MEG_20200713a_expt-1_tsss_mc.fif  
+> FED_MEG_20200713a_expt-2_tsss_mc.fif  
 
 iv_a) First create a folder in openmind in which you want to copy the tsss files, and then copy the tsss files into that folder in openmind /mindhive/evlab/u/Shared/MEG/<subject>/fif  
 - `scp apongos@sinhue1.mit.edu:/data/neuro-data/iarpa_concept/iarpa_01/170216/
@@ -77,14 +77,7 @@ There are project specific folders (i.e. langloc2020, MSIT, ect.) and three scri
 ### Preprocessing script GUI
 In the same matlab session, cd to /Shared/MEG/Analysis/Useful_Scripts_MEG_Pipeline_2020 and run 
 
-`preprocess_with_brainstorm_newpipeline2020.m.`
-
-## Preprocessing sbatch
-We can preprocess each subject at the same time using sbatch. To see a working example:
-
-`cd /mindhive/evlab/u/Shared/MEG/Analysis/Useful_Scripts_MEG_Pipeline_2020/sbatch_preprocess/langloc2020/` 
-
-`bash bash_preprocess_all_langloc2020.sh`
+`preprocess_with_brainstorm_newpipeline2020().m.`
 
 Function parameters:
 - expt = experiment name
@@ -101,6 +94,15 @@ E.G.
  - RawFilePath = '/mindhive/evlab/u/Shared/MEG/Projects/langloc2020/';
  - fileNames = {'FED_MEG_20200112a_langloc_tsss_mc.fif'};
  - delay_sec = 0;
+
+### Preprocessing sbatch
+We can preprocess each subject at the same time using sbatch. To see a working example:
+
+`cd /mindhive/evlab/u/Shared/MEG/Analysis/Useful_Scripts_MEG_Pipeline_2020/sbatch_preprocess/langloc2020/` 
+
+`bash bash_preprocess_all_langloc2020.sh`
+
+
 
 
 I write scripts to preprocess all of the subjects in a for loop. See langloc2020/script_preprocess_langloc2020.m as an example.
