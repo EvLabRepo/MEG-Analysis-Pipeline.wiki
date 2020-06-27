@@ -105,7 +105,7 @@ We can preprocess each subject at the same time using sbatch. To see a working e
 `squeue -u <mitid>' will print out the status of the jobs. It takes about 1.5 hrs.
 
 You should find post preprocessing scripts populating in the brainstorm_db. Remember only brainstorm files should be saved here, and not files that make outside of brainstorm function calls; otherwise you will corrupt the database. You should find files populating in 
-`/mindhive/evlab/u/Shared/MEG/brainstorm_db/<expt>/data/`
+`/mindhive/evlab/u/Shared/MEG/brainstorm_db/<expt>/data/`. Also, only ever [delete files](https://neuroimage.usc.edu/brainstorm/Tutorials/CreateProtocol) using the brainstorm application (right-click -> file -> delete). If you want to rerun preprocessing on already processed subjects, it's better to just delete their files and rerun from the beginning. Depending on the process, when you rerun a process it could save duplicates, rewrite, or even skip if there is a file already there.
 
 ## Step 3: Removing artifacts via ICA and SSP
 - In brainstorm expand subject folder, expand the most processed raw file (i.e. MEG_012_langloc_tsss_mc_low_high_notch -> [Raw | low (XXX Hz) etc] ), double click it to open processesing options in brainstorm panel. Once raw file is opened, the right panel should have Artifacts as selectable. 
