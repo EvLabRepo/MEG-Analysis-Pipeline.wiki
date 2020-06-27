@@ -77,7 +77,7 @@ There are project specific folders (i.e. langloc2020, MSIT, ect.) and three scri
 ### Preprocessing script GUI
 In the same matlab session, cd to /Shared/MEG/Analysis/Useful_Scripts_MEG_Pipeline_2020 and run 
 
-`preprocess_with_brainstorm_newpipeline2020().m.`
+`preprocess_with_brainstorm_newpipeline2020()`
 
 Function parameters:
 - expt = experiment name
