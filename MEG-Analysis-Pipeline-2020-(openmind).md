@@ -20,16 +20,14 @@ iii) Rename files so they match the naming convention UID_FED_MEG_YYYYMMDDx_expt
 iii) Run maxfilter (standard filtering algorithm)  
 - `/opt/neuromag/bin/util/maxfilter -f *current_file.fif* -st -trans *file1.fif* -movecomp`
 
-+
-.................
-*For longer MEG tasks there will probably be multiple fif files. E.G:   
+
+ *For longer MEG tasks there will probably be multiple fif files. E.G:   
 FED_MEG_20200713a_expt.fif  
 FED_MEG_20200713a_expt-1.fif  
 FED_MEG_20200713a_expt-2.fif
 
-*If only one fif file exists for a task, then current_file = file1
-.................
-+
+ *If only one fif file exists for a task, then current_file = file1
+
 
 Run maxfilter once per file:   
 - /opt/neuromag/bin/util/maxfilter -f FED_MEG_20200713a_expt.fif -st -trans FED_MEG_20200713a_expt.fif -movecomp  
