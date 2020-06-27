@@ -23,8 +23,7 @@ iii) Run maxfilter (standard filtering algorithm)
 FED_MEG_20200713a_expt.fif  
 FED_MEG_20200713a_expt-1.fif  
 FED_MEG_20200713a_expt-2.fif
-
- *If only one fif file exists for a task, then current_file = file1
+*If only one fif file exists for a task, then current_file = file1
 
 
 Run maxfilter once per file:   
