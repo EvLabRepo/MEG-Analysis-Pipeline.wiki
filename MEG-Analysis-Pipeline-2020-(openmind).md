@@ -96,11 +96,11 @@ Function parameters:
 
 
 E.G.
- -addpath('../')
- -expt = 'langloc2020';
- -RawFilePath = '/mindhive/evlab/u/Shared/MEG/Projects/langloc2020/';
- -fileNames = {'FED_MEG_20200112a_langloc_tsss_mc.fif'};
- -delay_sec = 0;
+ - addpath('../')
+ - expt = 'langloc2020';
+ - RawFilePath = '/mindhive/evlab/u/Shared/MEG/Projects/langloc2020/';
+ - fileNames = {'FED_MEG_20200112a_langloc_tsss_mc.fif'};
+ - delay_sec = 0;
 
 
 I write scripts to preprocess all of the subjects in a for loop. See langloc2020/script_preprocess_langloc2020.m as an example.
